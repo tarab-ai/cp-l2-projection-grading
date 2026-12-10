@@ -1,0 +1,30 @@
+{
+  "title": "Shape-regular planar meshes on which the $L^2-projection is not H^1$-stable",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "finite elements",
+    "L2-projection",
+    "H1-stability",
+    "graded meshes",
+    "computer-assisted proof",
+    "mass matrix",
+    "Schur complement"
+  ]
+}
