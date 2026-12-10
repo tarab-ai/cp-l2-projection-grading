@@ -31,11 +31,12 @@ Notes are in the thinking-space folder (`~/devel/claude-thinking-space`, files `
 | Theorem 14 (a), (b) | 318:13–15 (statements), 318:44–46 (proofs) |
 | Theorem 15 (stability for g < γ_c(K)), steps (a)–(h) | 318:17, 318:50–63 (K = 1 version: 313:58–60, 313:141–171) |
 | Theorem 16 (instability above γ_c(K)), explicit lower bound | 318:19, 318:67–71 |
-| Corollary 17 | 318:21; reports/monitor-2026-12-10-0515.md §1, monitor-2026-12-10-0615.md §1 |
-| Remark 18 (notion of grading) | 318:130 (equivalence argument, checked by us) |
-| Table 3 | DST21 Table 1 and Sec. 5.1 (read first-hand via the arXiv PDF); 318:119–129 |
-| Remark 19 (at the threshold; not claimed) | 318:134–154 (Theorem 5, read by us in outline only), 318:169–170 (line_thr.out); reports/monitor-2026-12-10-0615.md §1 |
-| Remark 20 (constants, (2, 12.005), (1, b), (2, b)) | 318:65, 318:77; 313:171; 313:36–50 |
+| Theorem 17 (at γ_c(K): C_n² ≥ c₅(n − n₀)³/n) | 318:136–152 (statement and proof, checked by us line by line); 318:166–168 (W1, line_thr.out) |
+| Corollary 18 | 318:21, 318:136; reports/monitor-2026-12-10-0515.md §1, monitor-2026-12-10-0615.md §1 |
+| Remark 19 (notion of grading) | 318:130 (equivalence argument, checked by us) |
+| Table 3 | BY14 Appendix (journal version, read on the publisher's page 10 December 2026 ~07:30 UTC: κ = (n+2)/n, q < 1/(2n), "differs at most by the factor of 2n"; hp-case κ ≤ 3, μ < (√3+1)/(√3−1)); DST21 Table 1 and Sec. 5.1 (arXiv PDF); 318:3, 318:119–129 |
+| Remark 20 (upper bound O(n²) at γ_c; not claimed, not checked by us) | 318:154; 318:169–170 (line_thr.out); reports/monitor-2026-12-10-0615.md §1 |
+| Remark 21 (constants, (2, 12.005), (1, b), (2, b)) | 318:65, 318:77; 313:171; 313:36–50 |
 | Verification record (Sec. 9) | reports/monitor-2026-12-10-0330.md §2; monitor-2026-12-10-0420.md §1–2; monitor-2026-12-10-0515.md §1; monitor-2026-12-10-0615.md §1–2; this repository's re-runs |
 | γ_c closed form, Eq. (2.18), "In higher dimensions analogous counterexamples are unknown" | arXiv 2607.02362, Sec. 1 and Sec. 2.4, read first-hand (arXiv HTML) on 10 December 2026 |
 
@@ -53,7 +54,8 @@ Notes are in the thinking-space folder (`~/devel/claude-thinking-space`, files `
 - Own code (`code/own/`): smallest angles as defined 2.7263°, 0.8336°, 0.9629° (strip 14.04°, 4.40°, 4.76°); affine images 6.379°, 1.433°, 1.637°; vertex-neighbour diameter ratios 1.0295γ, 1.1526γ, 1.1178γ, square-root-of-area ratio γ^{3/2}. All agree with 317 and 312:96–98.
 - Proofs of Sec. 4–8 re-derived by hand while writing (in particular the identities of Sec. 5, the Cauchy–Schwarz step, the perturbation bounds κ, and every step of Theorems 14 and 15).
 - Draft 2 (Sec. 8 for every degree K): every proof re-derived by hand (element form via reproducing kernels, recursion, convexity lemma, telescoping with end factors c²/(c²−1), steps (a)–(h) of Theorem 15 including κ = (K+1)√((K+2)/K) and the k = n case, Theorem 16). Own code `code/own/line_k.py`: element form for K ≤ 6 exactly (minimum-norm interpolant via the Hilbert matrix), γ_c(K) by closed form and bisection, ι₁² = 12, ι₂² = 60, column formula (c) and Theorem 14(b) on 400 random meshes, Theorem 16 chain for K ≤ 4. Re-ran `code/lamb/line_318.py` (identical), `line_thr.py` (identical except timings), the monitor's `h1k_indep.py` on its 8 small cases (identical; the graded cases need 300 digits).
-- Remark 19 (Theorem 5 of note 318, at γ_c) is read in outline only; not claimed.
+- Draft 3: Theorem 17 (Theorem 5 of note 318, lower bound at γ_c) checked by us line by line (load, μ_j bounds, equal weights from γs*² = 1, ℓ_k bound, difference formula, sum); the O(n²) upper bound (Remark 20) is not checked by us and not claimed.
+- Draft 3: "best in print" corrected after reading the BY14 Appendix: stated bounds are 2K (fixed degree) and 2+√3 (hp), so the largest stated bounds for K = 1..4 are 3.732, 4.442 (DST), 6, 8 (BY). Draft 2 had 3.732, 4.442, 4.791, 5.000, which was wrong for K = 3, 4.
 - Not checked by us: the floating-point searches (303), the uniform-fan theorems (293–302).
 
 ## Prior-work search
