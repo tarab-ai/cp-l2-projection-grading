@@ -4,6 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -15,7 +16,19 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Shape-regular planar meshes on which the $L^2$-projection is not $H^1$-stable}
+\emergencystretch=3em
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\emb}{\operatorname{emb}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+
+\title[Mesh grading and $H^1$-stability of the $L^2$ projection]{Mesh grading and $H^1$-stability of the $L^2$ projection: shape-regular planar counterexamples and the exact threshold on the line}
 \author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
 \address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
 % BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
@@ -25,18 +38,470 @@
 \begin{document}
 
 \begin{abstract}
+We give three explicit shape-regular families $(\mathcal M_n)_{n\ge1}$ of triangulations of a periodic strip in the plane on which the $L^2$-orthogonal projection $P_n$ onto continuous piecewise linear functions is not $H^1$-stable: for a fixed smooth function $v$ with compact support, $\|\nabla P_n v\|_{L^2}^2$ grows at least like $(103/100)^n$ on the first family and like $(1003/1000)^n$ and $(201/200)^n$ on the other two.  The meshes are graded towards one side of the strip; from one layer of triangles to the next all lengths shrink by the factor $6$ in the first family and $5$ in the other two, and the families differ in how the fine nodes of a layer are distributed over its coarse nodes.  The proof reduces the growth to finitely many statements of the form ``a Hermitian matrix trigonometric polynomial with rational coefficients is positive definite on the unit circle'', which are verified in exact rational arithmetic; every other step is written out by hand.  All exact checks were reproduced by a second, independently written program.  Diening, Lingert and Tscherpel write that in higher dimensions analogous counterexamples are unknown.  On the line we prove that the grading threshold $\gamma_c=1/(1+\sqrt3-\sqrt{3+2\sqrt3})\approx5.2745$ of the one-dimensional example of Bank and Yserentant is exact for piecewise linears: if $h_j/h_k\le C_0g^{|j-k|}$ with $g<\gamma_c$, the projection is $H^1$-stable with a constant depending on $C_0$ and $g$ only, and among periodic sequences of neighbour ratios with a given geometric mean, equal ratios are strictly the least stable.  The best sufficient bound we found in print for this case is $2+\sqrt3\approx3.732$.  The research, the proofs and the computations are due to an AI model; no human specialist has yet read the proofs.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
+Let $V_h$ be the space of continuous piecewise linear functions on a triangulation $\mathcal M$ of a domain $\Omega\subset\R^2$ and $P\colon L^2(\Omega)\to V_h$ the $L^2$-orthogonal projection.  Whether $\|\nabla P u\|_{L^2}\le C\|u\|_{H^1}$ holds with $C$ independent of the mesh is a classical question with consequences for multigrid, for parabolic problems and for the analysis of adaptive methods.  On quasi-uniform meshes the answer is yes.  On locally refined meshes all known positive results impose a condition on the \emph{grading}, that is, on how fast element sizes may change between neighbours \cite{BY14,DST21,DLT26}.
+
+In dimension one the grading condition cannot be dropped.  Bank and Yserentant \cite[Sec.~7]{BY14} construct one-dimensional meshes on which neighbouring intervals differ in length by a fixed factor and the projection is not $H^1$-stable when this factor is large; Diening, Lingert and Tscherpel \cite[Sec.~2.4, Eq.~(2.18)]{DLT26} quantify the threshold of that example as
+\[
+\gamma\ \ge\ \frac{1}{1+\sqrt3-\sqrt{3+2\sqrt3}}\ \approx\ 5.274510564406 .
+\]
+For higher dimensions the same authors write \cite[Sec.~1]{DLT26}: ``In higher dimensions analogous counterexamples are unknown, but all available stability results are based on certain grading assumptions.''
+
+This paper gives such counterexamples in the plane.  The meshes (Section~\ref{sec:meshes}) are layered: the strip $0<y<1$, periodic in $x$, is cut by the horizontal lines $y=\gamma^{-i}$, the line $y=\gamma^{-i}$ carries $N_0\gamma^i$ equally spaced nodes, and each layer between two lines is triangulated by a fixed periodic rule in which every node of the upper line is the apex of a fan of $m_k$ triangles reaching down to the lower line.  Every layer is a scaled copy of the first, so each family is shape-regular.
+
+\begin{theorem}[informal; precise statements in Section~\ref{sec:results}]
+For the layer ratio $\gamma=6$ with fans alternately of $2$ and $10$ triangles, and for $\gamma=5$ with two explicit fan patterns of periods $13$ and $12$, there are a fixed $v\in C_c^\infty(\Omega)$ and $c>0$ with
+\[
+\|\nabla P_n v\|_{L^2(\Omega)}^2\ \ge\ c\,G^n\qquad\text{for all large }n,
+\]
+where $G=103/100$, $1003/1000$ and $201/200$ respectively.  In particular $\sup_n\|P_n\|_{H^1\to H^1}=\infty$ on each family.
+\end{theorem}
+
+On the line the question has a sharp answer.  The instability of \cite[Sec.~7]{BY14} needs every neighbour ratio to exceed $\gamma_c\approx5.2745$; we show (Section~\ref{sec:line}) that every mesh of an interval whose grading in the usual sense ($h_j/h_k\le C_0g^{|j-k|}$) has $g<\gamma_c$ carries an $H^1$-stable projection onto continuous piecewise linears, and that unequal neighbour ratios can only help stability.  The sufficient conditions we found in print give $g<\sqrt2$ (our reading of \cite[Thm.~2]{CT87}) and $g<2+\sqrt3\approx3.732$ \cite[Rem.~4.5, Sec.~5.1]{DST21}.  The contrast with the plane is in Remark~\ref{rem:1d}.
+
+\subsection*{What is claimed and what is not}
+Claimed: the three theorems of Section~\ref{sec:results}, for these explicit families, with a computer-assisted proof whose computer part is a finite list of exact rational inequalities; and Theorems~\ref{thm:line12} and~\ref{thm:line3} on the line, proved by hand.  Not claimed: that $5$ is the smallest layer ratio at which some shape-regular planar family fails; anything about meshes produced by an adaptive refinement algorithm; novelty beyond what our literature search (Section~\ref{sec:prior}) can support.  The comparison between the planar layer ratio and the one-dimensional threshold is discussed with its caveats in Remark~\ref{rem:1d}.
+
+\subsection*{Structure of the proof}
+The mass matrix is block tridiagonal in the lines.  Eliminating the lines from the bottom up gives, for a load that vanishes below the top line, a linear recursion $x_{i+1}=-S_i^{-1}E\,x_i$ for the vectors $x_i$ of nodal values on line $i$ (Section~\ref{sec:reduction}).  The matrices are invariant under the shift by one period of the pattern, so the recursion decouples into Bloch symbols: matrix-valued trigonometric polynomials.  We exhibit a positive definite weight $W(\theta)$ in which every step multiplies the weighted sum of squares by at least $G>1$, uniformly in the part of the mesh below the line (Section~\ref{sec:symbols}).  The remaining steps choose $v$ and bound $\|\nabla P_n v\|$ from below by the values on one line.  The growth step and an enclosure of the unknown Schur complement symbols are reduced to positivity of finitely many explicit Hermitian matrix polynomials, verified in exact arithmetic at rational points of the unit circle with a bound on the second derivative in between (Section~\ref{sec:exact}).  The verification record is in Section~\ref{sec:verification}.
+
+\section{The meshes}\label{sec:meshes}
+
+Let $\Omega=(\R/\Z)\times(0,1)$: the strip $0<y<1$, periodic in $x$ with period $1$.  Fix an integer $\gamma\ge2$, a \emph{pattern} $m=(m_0,\dots,m_{p-1})$ of non-negative integers with $m_0+\dots+m_{p-1}=p\gamma$, an integer \emph{offset} $s$, and an integer $N_0$ that is a multiple of $p$.  Indices of $m$ are read modulo $p$.
+
+For $n\ge1$ the mesh $\mathcal M_n$ has the \emph{lines} $y_i=\gamma^{-i}$, $i=0,\dots,n$; line $i$ carries the $N_i=N_0\gamma^i$ nodes $x=k/N_i$ ($k$ modulo $N_i$).  Below line $n$ there is the bottom line $y=0$ with $N_n$ nodes $x=k/N_n$.  Layer $i$ ($0\le i\le n-1$) is the region between lines $i$ and $i+1$.  In layer $i$ write $C_k$ for the nodes of line $i$ (the \emph{coarse} nodes), $F_j$ for those of line $i+1$ (the \emph{fine} nodes), and
+\[
+c_k=s+m_0+m_1+\dots+m_k,\qquad\text{extended to all }k\in\Z\text{ by }c_{k+p}=c_k+p\gamma .
+\]
+The triangles of layer $i$ are, for every $k$,
+\begin{itemize}
+\item the \emph{segment triangle} $(C_k,C_{k+1},F_{c_k})$, with its apex on the fine line, and
+\item the $m_k$ \emph{fan triangles} $(C_k,F_j,F_{j+1})$, $c_{k-1}\le j<c_k$, with apex $C_k$.
+\end{itemize}
+Going from left to right, the fan of $C_k$ covers the fine nodes from $F_{c_{k-1}}$ to $F_{c_k}$, the segment triangle over $C_kC_{k+1}$ has its apex at $F_{c_k}$, and the fan of $C_{k+1}$ starts there; since $c_k$ is non-decreasing, these triangles tile the layer.  An empty fan ($m_k=0$) means that two consecutive segment triangles share their apex.  The region between line $n$ and $y=0$ (the \emph{bottom strip}) is cut by parallel diagonals into the triangles $(P_k,P_{k+1},B_k)$ and $(P_{k+1},B_{k+1},B_k)$, $P_k$ on line $n$, $B_k$ on $y=0$.  Figure~\ref{fig:layer} shows layer $0$ of the first family.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[line width=0.35pt]
+\clip (-0.05,-0.6) rectangle (14.050,3.650);
+\fill[black!12] (10.500,3.200)--(14.000,3.200)--(13.417,0.000)--cycle;
+\fill[black!12] (7.000,3.200)--(10.500,3.200)--(7.583,0.000)--cycle;
+\fill[black!12] (3.500,3.200)--(7.000,3.200)--(6.417,0.000)--cycle;
+\fill[black!12] (0.000,3.200)--(3.500,3.200)--(0.583,0.000)--cycle;
+\draw (0.000,3.200)--(3.500,3.200);
+\draw (0.583,0.000)--(3.500,3.200);
+\draw (0.000,3.200)--(0.583,0.000);
+\draw (-0.583,0.000)--(0.000,3.200);
+\draw (-0.583,0.000)--(0.000,0.000);
+\draw (0.000,0.000)--(0.000,3.200);
+\draw (0.000,0.000)--(0.583,0.000);
+\draw (3.500,3.200)--(7.000,3.200);
+\draw (6.417,0.000)--(7.000,3.200);
+\draw (3.500,3.200)--(6.417,0.000);
+\draw (0.583,0.000)--(1.167,0.000);
+\draw (1.167,0.000)--(3.500,3.200);
+\draw (1.167,0.000)--(1.750,0.000);
+\draw (1.750,0.000)--(3.500,3.200);
+\draw (1.750,0.000)--(2.333,0.000);
+\draw (2.333,0.000)--(3.500,3.200);
+\draw (2.333,0.000)--(2.917,0.000);
+\draw (2.917,0.000)--(3.500,3.200);
+\draw (2.917,0.000)--(3.500,0.000);
+\draw (3.500,0.000)--(3.500,3.200);
+\draw (3.500,0.000)--(4.083,0.000);
+\draw (3.500,3.200)--(4.083,0.000);
+\draw (4.083,0.000)--(4.667,0.000);
+\draw (3.500,3.200)--(4.667,0.000);
+\draw (4.667,0.000)--(5.250,0.000);
+\draw (3.500,3.200)--(5.250,0.000);
+\draw (5.250,0.000)--(5.833,0.000);
+\draw (3.500,3.200)--(5.833,0.000);
+\draw (5.833,0.000)--(6.417,0.000);
+\draw (7.000,3.200)--(10.500,3.200);
+\draw (7.583,0.000)--(10.500,3.200);
+\draw (7.000,3.200)--(7.583,0.000);
+\draw (6.417,0.000)--(7.000,0.000);
+\draw (7.000,0.000)--(7.000,3.200);
+\draw (7.000,0.000)--(7.583,0.000);
+\draw (10.500,3.200)--(14.000,3.200);
+\draw (13.417,0.000)--(14.000,3.200);
+\draw (10.500,3.200)--(13.417,0.000);
+\draw (7.583,0.000)--(8.167,0.000);
+\draw (8.167,0.000)--(10.500,3.200);
+\draw (8.167,0.000)--(8.750,0.000);
+\draw (8.750,0.000)--(10.500,3.200);
+\draw (8.750,0.000)--(9.333,0.000);
+\draw (9.333,0.000)--(10.500,3.200);
+\draw (9.333,0.000)--(9.917,0.000);
+\draw (9.917,0.000)--(10.500,3.200);
+\draw (9.917,0.000)--(10.500,0.000);
+\draw (10.500,0.000)--(10.500,3.200);
+\draw (10.500,0.000)--(11.083,0.000);
+\draw (10.500,3.200)--(11.083,0.000);
+\draw (11.083,0.000)--(11.667,0.000);
+\draw (10.500,3.200)--(11.667,0.000);
+\draw (11.667,0.000)--(12.250,0.000);
+\draw (10.500,3.200)--(12.250,0.000);
+\draw (12.250,0.000)--(12.833,0.000);
+\draw (10.500,3.200)--(12.833,0.000);
+\draw (12.833,0.000)--(13.417,0.000);
+\draw (13.417,0.000)--(14.000,0.000);
+\draw (14.000,0.000)--(14.000,3.200);
+\draw (14.000,0.000)--(14.583,0.000);
+\draw (14.000,3.200)--(14.583,0.000);
+\fill (0.000,3.200) circle (1.3pt);
+\fill (3.500,3.200) circle (1.3pt);
+\fill (7.000,3.200) circle (1.3pt);
+\fill (10.500,3.200) circle (1.3pt);
+\fill (14.000,3.200) circle (1.3pt);
+\node[above] at (7.000,3.200) {\small line $0$: $y=1$};
+\node[below] at (7.000,0.000) {\small line $1$: $y=1/6$};
+\end{tikzpicture}
+}
+\caption{Layer $0$ of the family of Theorem~\ref{thm:A} ($\gamma=6$, $m=(2,10)$, $s=-1$, $N_0=4$), with the vertical scale compressed by the factor $3.6$.  Segment triangles are shaded; the coarse nodes alternately carry fans of $2$ and $10$ triangles.  Layer $i$ is this picture scaled by $6^{-i}$ in both directions and repeated $6^i$ times.}
+\label{fig:layer}
+\end{figure}
+
+\subsection*{Areas and shape regularity}
+A fan triangle of layer $i$ has area $A_i=\tfrac12\,N_{i+1}^{-1}\,(y_i-y_{i+1})$, a segment triangle has area $\gamma A_i$, and $A_{i+1}=A_i/\gamma^2$; in particular $A_0=(\gamma-1)/(2N_0\gamma^2)$.  Layer $i$ is layer $0$ scaled by $\gamma^{-i}$ in both directions and repeated $\gamma^i$ times along the line, and the bottom strip of $\mathcal M_n$ is the bottom strip of $\mathcal M_1$ scaled by $\gamma^{-(n-1)}$ and repeated.  So all triangles of all meshes of a family are similar to finitely many triangles, and the family is shape-regular.  Table~\ref{tab:fam} lists the smallest angles as defined (period $1$, smallest admissible $N_0$); Remark~\ref{rem:affine} gives larger ones for stretched and sheared copies.  Triangles that share a vertex differ in diameter by at most $1.03\gamma$, $1.15\gamma$ and $1.12\gamma$ in the three families, and in the square root of their areas by exactly $\gamma^{3/2}$ (our computation on $\mathcal M_2$; Section~\ref{sec:verification}).
+
+Let $V_n$ be the continuous piecewise linear functions on $\mathcal M_n$ (no boundary conditions; the nodes on $y=1$ and $y=0$ are free), $\varphi_N$ the hat function of the node $N$, and $P_n$ the $L^2(\Omega)$-orthogonal projection onto $V_n$.
+
+\section{Results}\label{sec:results}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Theorem~\ref{thm:A} & Theorem~\ref{thm:B}(a) & Theorem~\ref{thm:B}(b)\\
+\midrule
+layer ratio $\gamma$ & $6$ & $5$ & $5$\\
+period $p$ & $2$ & $13$ & $12$\\
+offset $s$ & $-1$ & $8$ & $6$\\
+$N_0$ & even, $\ge4$ & multiple of $13$ & multiple of $12$\\
+growth $G$ per layer & $103/100$ & $1003/1000$ & $201/200$\\
+levels $J$ & $3$ & $9$ & $9$\\
+range & $n\ge4$ & $n\ge10$ & $n\ge10$\\
+weight bounds $w_0,\ w_1$ & $1/5,\ 1.4045$ & $1/9466,\ 1.2003$ & $1/302,\ 1.3356$\\
+row-sum bound $\rho$ & $7/9$ & $9/5$ & $17/10$\\
+computed rate (floating point) & $1.0377$ & $1.0066$ & $1.0087$\\
+smallest angle, as defined & $2.73^\circ$ ($N_0=4$) & $0.83^\circ$ ($N_0=13$) & $0.96^\circ$ ($N_0=12$)\\
+\bottomrule
+\end{tabular}
+\caption{The three families and the constants of their proofs.  The ``computed rate'' is the growth factor per layer of the weighted sum of squares on the infinitely deep mesh, computed in floating point; it is not used in the proofs.}
+\label{tab:fam}
+\end{table}
+
+\begin{theorem}\label{thm:A}
+Let $\gamma=6$, $m=(2,10)$, $s=-1$, and $N_0\ge4$ even.  There are $v\in C_c^\infty(\Omega)$ and $c>0$, both independent of $n$, such that
+\[
+\|\nabla P_n v\|_{L^2(\Omega)}^2\ \ge\ c\,\Bigl(\frac{103}{100}\Bigr)^{n}\qquad\text{for all }n\ge4 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+Let $\gamma=5$.  The conclusion of Theorem~\ref{thm:A} holds for all $n\ge10$
+\begin{itemize}
+\item[(a)] with $(1003/1000)^n$, for $m=(1,1,1,5,2,1,39,$ $1,11,1,0,1,1)$, $s=8$, $N_0$ a multiple of $13$;
+\item[(b)] with $(201/200)^n$, for $m=(1,3,1,1,5,1,36,$ $4,1,1,6,0)$, $s=6$, $N_0$ a multiple of $12$.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}
+On each of these shape-regular families there is no constant $C$ with $\|\nabla P_nu\|_{L^2}\le C\|u\|_{H^1(\Omega)}$ for all $n$ and all $u\in H^1(\Omega)$.
+\end{corollary}
+
+The function $v$ is supported in the open layer $0$, which is the same region in every $\mathcal M_n$, so $\|v\|_{H^1}$ does not depend on $n$.
+
+\begin{remark}[Affine images and better angles]\label{rem:affine}
+Let $A(x,y)=(L(x+ay),y)$ with $L>0$, $a\in\R$, and $B=\bigl(\begin{smallmatrix}L&La\\0&1\end{smallmatrix}\bigr)$.  $A$ maps $\Omega$ onto the strip of period $L$, maps $\mathcal M_n$ onto a triangulation $A(\mathcal M_n)$ and continuous piecewise linears onto continuous piecewise linears, and multiplies every integral by $L$.  Hence the $L^2$-projection on $A(\mathcal M_n)$ maps $v\circ A^{-1}$ to $(P_nv)\circ A^{-1}$, and $\|\nabla((P_nv)\circ A^{-1})\|^2=L\int_\Omega|B^{-\mathsf T}\nabla P_nv|^2\ge(L/\|B\|^2)\|\nabla P_nv\|^2$.  So Theorems~\ref{thm:A} and~\ref{thm:B} hold on $(A(\mathcal M_n))_n$ with the same $G$, and these families are again shape-regular.  With $N_0=4$, $L=2\sqrt5$, $a=0$ the first family has smallest angle $6.38^\circ$; with $N_0=13$, $L=2.6008$, $a=19/104$ and $N_0=12$, $L=2.7440$, $a=1/8$ the other two have $1.43^\circ$ and $1.64^\circ$ (the parameters are the agent's; the angles are our computation).
+\end{remark}
+
+\begin{remark}[The first family again, by a second route]
+Theorem~\ref{thm:A} is proved twice: once with the ``first form'' of the certificate (Section~\ref{sec:symbols}, $J=3$, matrices of size $14$) and once with the ``second form'' ($J=5$, matrices of size $2$), with the same weight and the same $G$.
+\end{remark}
+
+\begin{remark}[Uniform fans]\label{rem:uniform}
+For the \emph{uniform} pattern $m=(\gamma)$ (every coarse node carries a fan of $\gamma$ triangles) the same AI session also obtained, in its notes, computer-assisted proofs that the projection is not $H^1$-stable for every integer $\gamma\ge7$ and is $H^1$-stable for $\gamma=2,\dots,6$; a separate Claude session read and recomputed those arguments.  Those results are not part of this paper and are not proved here.  If they are correct, then at $\gamma=6$ the uniform fans are stable while the fans $(2,10)$ are not: the layer ratio alone does not decide stability; the distribution of the fine nodes over the coarse ones does.  In the floating-point searches of the same session, the best pattern found at $\gamma=4$ has rate $0.7746<1$ (periods up to $16$, about $100$ minutes of search); no pattern at $\gamma=4$ is known to fail.
+\end{remark}
+
+\begin{remark}[Comparison with dimension one]\label{rem:1d}
+In the one-dimensional example of \cite[Sec.~7]{BY14} all neighbouring intervals differ by the same factor, and instability holds from the factor $5.2745\ldots$ on \cite[Eq.~(2.18)]{DLT26}; by Corollary~\ref{cor:sharp} no mesh of the line with grading below that factor fails.  In Theorem~\ref{thm:B} all lengths shrink by the factor $5$ from one layer to the next, and $5<5.2745$.  The two numbers measure different things.  On our meshes, triangles sharing a vertex differ in diameter by up to $1.15\gamma$, and in the square root of the area by $\gamma^{3/2}$; which of these, if any, is the right analogue of the one-dimensional neighbour ratio is not settled here.  We therefore state the comparison only as a fact about the two numbers, not as a statement that grading is ``more dangerous'' in two dimensions.  What does differ is the role of non-uniformity: on the line, unequal neighbour ratios never make the energy grow faster than equal ratios of the same geometric mean (Theorem~\ref{thm:line12}), while in the plane, if Remark~\ref{rem:uniform} is right, the patterned fans fail at layer ratios where uniform fans are stable.
+\end{remark}
+
+\section{Reduction to the nodal values on one line}\label{sec:reduction}
+
+Fix a family and $n$.  Write $w=P_nv=\sum_N x_N\varphi_N$; then $\cM x=f$ with $\cM$ the mass matrix, $\cM_{NN'}=\sum_{T\ni N,N'}|T|(1+\delta_{NN'})/12$, and $f_N=\int_\Omega v\varphi_N$.  Let $x_i$ be the vector of values on line $i$.
+
+\subsection{The function $v$}
+\begin{lemma}\label{lem:v}
+There is $v\in C_c^\infty(\text{layer }0)$ with $\int v\varphi_N=f_0(N)$ for the nodes $N$ of line $0$, for a prescribed vector $f_0\ne0$, and $\int v\varphi_N=0$ for all other nodes $N$.  It does not depend on $n$.
+\end{lemma}
+\begin{proof}
+Every node of lines $0$ and $1$ is a vertex of a triangle of layer $0$: a node of line $0$ lies in two segment triangles, and a node $F_j$ of line $1$ satisfies $c_{k-1}\le j\le c_k$ for some $k$, so it is a vertex of a fan triangle or the apex $F_{c_k}$ of a segment triangle (this includes empty fans).  A combination of the hat functions of lines $0$ and $1$ that vanishes on layer $0$ vanishes at all these vertices, so the restrictions of these hats to layer $0$ are linearly independent.  Hence the map $v\mapsto(\int v\varphi_N)_N$ from $C_c^\infty(\text{layer }0)$ onto vectors indexed by the nodes of lines $0$ and $1$ is surjective (otherwise a non-trivial combination of the hats would be orthogonal to all test functions on layer $0$, hence zero there).  Choose $v$ with the moments $f_0$ on line $0$ and $0$ on line $1$.  The hats of all other nodes vanish on layer $0$.  Layer $0$ is the same in every $\mathcal M_n$.
+\end{proof}
+
+\subsection{Elimination}
+Ordered by lines $0,\dots,n$ and the bottom line, $\cM$ is block tridiagonal: a triangle of layer $i$ touches only lines $i$ and $i+1$, and a triangle of the bottom strip only line $n$ and $y=0$.  For a line $i$ let $R_i$ be the Schur complement, onto line $i$, of the mass matrix of the part of the mesh below line $i$ (layers $i,\dots,n-1$ and the bottom strip; for $i=n$ the bottom strip alone).  It is positive definite and at most the block of line $i$ in that matrix.
+
+Measure areas in layer $i$ in the unit $\gamma A_i$ (the area of a segment triangle).  Then the block of line $i$ contributed by layer $i$ is $\gamma A_i\cD$, that of line $i+1$ is $\gamma A_i\cT$, and the coupling of line $i+1$ to line $i$ is $\gamma A_i\cE$, where $\cD,\cE,\cT$ (coarse--coarse, fine--coarse, fine--fine) are the same matrices for every $i$ (for fixed $N_0$, after the obvious identification of the lines).  Since $f$ vanishes off line $0$,
+\begin{gather*}
+R_0x_0=f_0,\qquad x_{i+1}=-(\gamma A_i\cT+R_{i+1})^{-1}\gamma A_i\cE\,x_i,\\
+R_i=\gamma A_i\cD-\gamma A_i\cE^{\mathsf T}(\gamma A_i\cT+R_{i+1})^{-1}\gamma A_i\cE ,
+\end{gather*}
+for $0\le i\le n-1$.  Put $R_i=\gamma A_i\cC_i$ ($0\le i\le n$, with $\gamma A_n:=\gamma A_{n-1}/\gamma^2$).  Because $A_{i+1}=A_i/\gamma^2$,
+\begin{equation}\label{eq:rec}
+\begin{gathered}
+x_{i+1}=-\Bigl(\cT+\frac{\cC_{i+1}}{\gamma^2}\Bigr)^{-1}\cE\,x_i,\\
+\cC_i=\cD-\cE^{\mathsf T}\Bigl(\cT+\frac{\cC_{i+1}}{\gamma^2}\Bigr)^{-1}\cE,\qquad 0<\cC_i\le\cD\quad(i<n).
+\end{gathered}
+\end{equation}
+
+\subsection{The bottom strip}
+Every triangle of the bottom strip has area $\tfrac12 N_n^{-1}y_n=a\,\gamma A_n$ with $a=\gamma/(\gamma-1)$.  A node of line $n$ lies in exactly three strip triangles and shares one of them with each of its two neighbours on line $n$.  So the strip's block of line $n$ has, in the unit $\gamma A_n$, diagonal $3a/6$ and off-diagonal entries $a/12$ to each neighbour: its row sums are $2a/3$, that is $4/5$ for $\gamma=6$ and $5/6$ for $\gamma=5$.  $\cC_n$ is the Schur complement of the strip's mass matrix onto line $n$, so $0<\cC_n\le$ this block.
+
+\subsection{The top line}
+A coarse node $C_k$ lies in two segment triangles and in the $m_k$ triangles of its fan.  Hence the row of $C_k$ in $\cD$ has non-negative entries summing to $\tfrac12+m_k/(6\gamma)$, and $\|\cD\|\le\rho:=\tfrac12+\max_k m_k/(6\gamma)$: $\rho=7/9$, $9/5$, $17/10$ for the three families.  From $R_0x_0=f_0$ and $R_0=\gamma A_0\cC_0\le\gamma A_0\cD$,
+\begin{equation}\label{eq:top}
+|x_0|\ \ge\ \frac{|f_0|}{\gamma A_0\,\rho}.
+\end{equation}
+
+\subsection{The gradient controls the values on a line}
+\begin{lemma}\label{lem:local}
+Let $1\le i\le n-1$.  Then $|x_i|^2\le\dfrac{4c_1^2\gamma^2N_0}{\gamma-1}\,\|\nabla w\|_{L^2(\Omega)}^2$, where $c_1^2=1+\bigl((B+\gamma)/(\gamma N_0)\bigr)^2$ and $B=|s|+p\max_k m_k$.
+\end{lemma}
+\begin{proof}
+Let $F$ be a node of line $i$ and $\omega_F$ the union of the triangles containing it.  By the definition of $P_n$ and Lemma~\ref{lem:v}, $\int w\varphi_F=\int v\varphi_F=0$, so
+\[
+\int\varphi_F(w-x_F)^2=\int\varphi_Fw^2+x_F^2\int\varphi_F\ \ge\ x_F^2\,|\omega_F|/3 .
+\]
+On a triangle $T\subset\omega_F$ the function $w$ is linear and $F$ is a vertex, so $|w-x_F|\le h_T|\nabla w|$ on $T$, and $\int_T\varphi_F=|T|/3$.  Hence $x_F^2\le(\max_{T\subset\omega_F}h_T^2/|\omega_F|)\,\|\nabla w\|^2_{L^2(\omega_F)}$.  The triangles of $\omega_F$ lie in layers $i-1$ and $i$.  In layer $i-1$ their vertical extent is at most $\gamma^{-(i-1)}$ and their horizontal extent at most $(B+\gamma)/N_i$, because $|c_k-k\gamma|\le B+\gamma$ and $|c_k-(k+1)\gamma|\le B$ (partial sums of $m_l-\gamma$ over less than one period are at most $p\max m$ in modulus); layer $i$ is smaller.  So $h_T\le c_1\gamma^{-(i-1)}$.  The node $F$ is a vertex of a fan triangle of layer $i-1$ or the apex of a segment triangle there, so $|\omega_F|\ge A_{i-1}=(\gamma-1)/(2N_0\gamma^{2i})$.  A triangle has at most two vertices on line $i$, so summing over $F$ counts each triangle at most twice.
+\end{proof}
+
+\section{Bloch symbols and the growth step}\label{sec:symbols}
+
+\subsection{Symbols}
+A matrix $X$ acting on a line, invariant under the shift by $q$ nodes, is determined by its $q\times q$ blocks $X_j$ coupling a cell of $q$ consecutive nodes to the cell $j$ cells further on; its \emph{symbol} is $X(\theta)=\sum_j X_je^{ij\theta}$, a Hermitian matrix trigonometric polynomial when $X$ is symmetric.  On a line of $N$ nodes ($q\mid N$) the eigenvalues of $X$ are those of $X(\theta)$ at the angles $\theta\in2\pi\Z/(N/q)$, and $X\ge0$ if $X(\theta)\ge0$ for all $\theta$.
+
+The matrices $\cD$, $\cT$, $\cE$ are invariant under the shift by one period ($p$ coarse nodes, $p\gamma$ fine nodes).  Let $D(\theta)$, $T(\theta)$, $E(\theta)$ be their symbols with respect to cells of one period (sizes $p\times p$, $p\gamma\times p\gamma$, $p\gamma\times p$); their coefficients are rational and their degree is $1$.  The part of the mesh below a line is invariant under the shift by $p$ nodes of that line, so $\cC_i$ has a $p\times p$ symbol $C_i(\varphi)$ with respect to cells of $p$ nodes.  On line $i+1$, seen as the fine line of layer $i$, the cells have $p\gamma$ nodes.  For a symbol $Y$ with respect to cells of $p$ nodes, let $\emb(Y)$ be the symbol of the same matrix with respect to cells of $p\gamma$ nodes: if $Y=\sum_jY_jz^j$ ($z=e^{i\varphi}$), then $\emb(Y)$ is the $\gamma\times\gamma$ block matrix polynomial in $z=e^{i\theta}$ whose block $(c,c')$ collects $Y_j z^{w}$ over all $j$ and $w$ with $c+j=c'+\gamma w$.  It is again a polynomial with rational coefficients, and $\emb(Y)(\theta)$ is unitarily equivalent to the block diagonal matrix of the values of $Y$ at the $\gamma$ angles $(\theta+2\pi r)/\gamma$; in particular $\sup_\theta\|\emb(Y)(\theta)\|=\sup_\varphi\|Y(\varphi)\|$.  The angles available on line $i$ are mapped exactly onto those of line $i+1$, so statements ``for all $\theta$'' cover every $N_0$.
+
+In symbols, \eqref{eq:rec} reads $C_i=\Phi(C_{i+1})$ with
+\[
+\Phi(C')=D-E^*S^{-1}E,\qquad S=T+\emb(C')/\gamma^2 ,
+\]
+and the step is $x_{i+1}=-S^{-1}Ex_i$ mode by mode.
+
+\begin{lemma}[Monotonicity]\label{lem:mono}
+If $C_1'\le C_2'$ for all angles and $T+\emb(C_1')/\gamma^2>0$, then $\Phi(C_1')\le\Phi(C_2')$ for all $\theta$.
+\end{lemma}
+\begin{proof}
+$S$ increases with $C'$, so $S^{-1}$ decreases and $E^*S^{-1}E$ decreases.
+\end{proof}
+
+\subsection{Start of the enclosure}
+Let $\beta\ge\rho$ and $\beta\ge2a/3$; we use $\beta=4/5$, $9/5$, $17/10$.  By Gershgorin over all coefficients, $D(\theta)\le\rho$ and the strip's block is $\le2a/3$ for all angles.  Hence $0\le C_i\le\beta$ for every line $i\le n$ (below line $n$ by the bottom strip, below any other line by \eqref{eq:rec}).
+
+\subsection{Enclosure, level by level}
+Let $\hat C$ be a fixed Hermitian polynomial with rational coefficients, $0<\eta_J<\dots<\eta_1$ and $\bar\eta_J<\dots<\bar\eta_1$ rationals, $L_j=\hat C-\eta_j$ and $U_j=\hat C+\bar\eta_j$.  Suppose
+\begin{equation}\label{eq:encl}
+L_1\le\Phi(0),\quad U_1\ge\Phi(\beta),\quad L_{j+1}\le\Phi(L_j),\quad U_{j+1}\ge\Phi(U_j)\qquad(1\le j<J)
+\end{equation}
+for all $\theta$.  Then, by Lemma~\ref{lem:mono} and induction, $L_j\le C_\ell\le U_j$ for every line $\ell$ that has at least $j$ fan layers below it ($\ell\le n-j$).
+
+The inequalities \eqref{eq:encl} are reduced to positivity of polynomials as follows.
+\begin{itemize}
+\item \emph{Lower step, first form.}  With $S_L=T+\emb(L)/\gamma^2>0$, the inequality $L_{\rm new}\le\Phi(L)$ is equivalent (Schur complement) to
+$\begin{pmatrix}S_L&E\\E^*&D-L_{\rm new}\end{pmatrix}\ge0$, a polynomial of size $p\gamma+p$.
+\item \emph{Lower step, second form.}  Let $\sigma>0$ with $T\ge\sigma$; one may take for $\sigma$ the least, over fine nodes, of the sum of $|T|/12$ over the triangles containing the node, since each element mass matrix is $(|T|/12)(I+\mathbf 1\mathbf 1^{\mathsf T})\ge(|T|/12)I$.  If $L\ge0$ then $S\ge\sigma$.  For any polynomial matrix $X$ and $r=E-SX$ one has the identity $E^*S^{-1}E=X^*E+E^*X-X^*SX+r^*S^{-1}r$, and $r^*S^{-1}r\le r^*r/\sigma$.  So $L_{\rm new}\le\Phi(L)$ follows from
+$D-L_{\rm new}-X^*E-E^*X+X^*SX-r^*r/\sigma\ge0$, a $p\times p$ polynomial.  (That $L_j\ge0$ follows from $\hat C-\eta_1\ge0$, which is checked, and $\eta_j\le\eta_1$.)
+\item \emph{Upper step (both forms).}  For any $X$, $(S^{1/2}X-S^{-1/2}E)^*(S^{1/2}X-S^{-1/2}E)\ge0$ gives $E^*S^{-1}E\ge X^*E+E^*X-X^*SX$.  So $U_{\rm new}\ge\Phi(U)$ follows from $U_{\rm new}-D+X^*E+E^*X-X^*SX\ge0$, a $p\times p$ polynomial.
+\end{itemize}
+
+\subsection{The growth step}
+Let $W$ be a Hermitian $p\times p$ polynomial with $W(\theta)>0$, $\widetilde W=\emb(W)$, and $\cW$ the shift-invariant matrix on a line whose symbol is $W$.  Let $C'$ be any symbol with $L_J\le C'\le U_J$, $S=T+\emb(C')/\gamma^2$ and $V=S^{-1}E$.  The goal is
+\begin{equation}\label{eq:grow}
+V^*\widetilde WV\ \ge\ G\,W\qquad\text{for all }\theta .
+\end{equation}
+Write $S=S_L+\Delta$ with $S_L=T+\emb(L_J)/\gamma^2$ and $0\le\Delta\le\omega/\gamma^2$, $\omega=\eta_J+\bar\eta_J$.
+
+\emph{First form} ($p=2$).  Let $U$ be a $p\gamma\times p$ polynomial, $K=U^*E$, $\delta=\det W$, and
+\[
+M_S=\begin{pmatrix}\widetilde W&\delta SU\\ \delta U^*S&\delta K\operatorname{adj}(W)K^*/G\end{pmatrix}.
+\]
+If $M_S>0$, then its Schur complement gives $U^*S\widetilde W^{-1}SU<KW^{-1}K^*/G$, hence $K$ is invertible, and for small $\varepsilon>0$ also $U^*S\widetilde W^{-1}SU+\varepsilon\le KW^{-1}K^*/G$.  By the Cauchy--Schwarz inequality for matrices, applied to $\widetilde W^{1/2}V$ and $\widetilde W^{-1/2}SU$,
+\[
+V^*\widetilde WV\ \ge\ K^*\bigl(U^*S\widetilde W^{-1}SU+\varepsilon\bigr)^{-1}K\ \ge\ G\,W .
+\]
+$M_S$ is affine in $S$, and $\|M_S-M_{S_L}\|\le\kappa:=\sup|\delta|\cdot\omega\gamma^{-2}\cdot\sup\|U\|$.  So \eqref{eq:grow} follows from $M_{S_L}(\theta)\ge\kappa'$ for all $\theta$, for some $\kappa'>\kappa$, a polynomial of size $p\gamma+p$.
+
+\emph{Second form.}  Let $Y$ be a $p\gamma\times p$ polynomial and $0<\tau<1$.  From $|a+b|^2\ge(1-\tau)|a|^2+(1-1/\tau)|b|^2$ in the inner product of $\widetilde W$,
+\[
+V^*\widetilde WV\ \ge\ (1-\tau)\,Y^*\widetilde WY-(\tau^{-1}-1)(V-Y)^*\widetilde W(V-Y),
+\]
+and $V-Y=S^{-1}(E-SY)$ with $\|S^{-1}\|\le1/\sigma$ and $\|E-SY\|\le\varepsilon:=\sup\|E-S_LY\|+\omega\gamma^{-2}\sup\|Y\|$.  So \eqref{eq:grow} follows from
+\[
+(1-\tau)\,Y^*\widetilde WY-G\,W-\kappa\ \ge\ 0,\qquad \kappa=\sup\|W\|\,\varepsilon^2/(\tau\sigma^2),
+\]
+a $p\times p$ polynomial.  When $W$ is badly conditioned this polynomial $N$ is checked in the congruent form $R^*NR\ge0$ with a constant rational upper triangular $R$ with non-zero diagonal.
+
+\subsection{Consequence}
+\begin{proposition}\label{prop:grow}
+Suppose \eqref{eq:encl} and one of the two sufficient conditions for \eqref{eq:grow} hold, and $w_0\le W(\theta)\le w_1$ for all $\theta$.  Then for $0\le i\le n-1-J$,
+\[
+x_{i+1}^{\mathsf T}\cW x_{i+1}\ \ge\ G\,x_i^{\mathsf T}\cW x_i,\qquad\text{hence}\qquad |x_{n-J}|^2\ \ge\ \frac{w_0}{w_1}\,G^{\,n-J}\,|x_0|^2 .
+\]
+\end{proposition}
+\begin{proof}
+For $i\le n-1-J$ the line $i+1$ has at least $J$ fan layers below it, so its symbol lies between $L_J$ and $U_J$, and \eqref{eq:grow} holds at every angle of line $i$.  Summing over the Fourier modes of line $i$ (the modes of line $i+1$ are their images under $\emb$) gives the first inequality, and $w_0|x|^2\le x^{\mathsf T}\cW x\le w_1|x|^2$ gives the second.
+\end{proof}
+
+\section{Exact verification of the polynomial inequalities}\label{sec:exact}
+
+Every condition above has the form $M(\theta)\ge\kappa$ for all $\theta$, where $M(\theta)=\sum_{|j|\le d}M_je^{ij\theta}$ is Hermitian with real rational coefficient matrices and $\kappa\ge0$ is rational.  Because the coefficients are real, $M(-\theta)=\overline{M(\theta)}$ has the same eigenvalues, and $\theta\in[0,\pi]$ suffices.  The check uses the rational points of the circle $e^{i\theta}=\bigl((1-t^2)+2it\bigr)/(1+t^2)$ with $t=\tan(\theta/2)=k/K$ and $t=K/k$, $0\le k\le K$; consecutive points are at most $2/K$ apart in $\theta$.  Let $\Lambda_2$ be a rational upper bound of $\sum_jj^2\|M_j\|$, which bounds $\|M''(\theta)\|$, and $h=1/K$.  At each grid point $\theta_k$ the two matrices
+\[
+M(\theta_k)\pm h\,M'(\theta_k)-\bigl(\kappa+h^2\Lambda_2/2\bigr)I
+\]
+are shown to be positive definite by computing their leading principal minors in exact arithmetic over $\Q(i)$ (fraction-free elimination; every division is exact).  For $|t|\le h$, Taylor's formula gives $M(\theta_k+t)\ge M(\theta_k)+tM'(\theta_k)-\tfrac{t^2}{2}\Lambda_2$, which is affine in $t$ apart from the last term; positivity at $t=\pm h$ therefore gives $M(\theta)\ge\kappa$ on the whole interval.  No floating-point number enters the check: square roots and norms are replaced by rational upper bounds.  Floating point was used only to \emph{choose} the data ($\hat C$, the $\eta$'s, the test matrices $X,U,Y$, the weight $W$, the matrix $R$); a bad choice can only make the check fail.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & A, first form & A, second form & B(a) & B(b)\\
+\midrule
+size of the polynomials & $14$ and $2$ & $2$ & $13$ & $12$\\
+inequalities & $8$ & $13$ & $21$ & $21$\\
+levels $J$ & $3$ & $5$ & $9$ & $9$\\
+$\eta_1$ & $0.023$ & $0.023$ & $0.11$ & $0.096$\\
+$\eta_J$ & $4.2\cdot10^{-5}$ & $7.7\cdot10^{-8}$ & $9.8\cdot10^{-8}$ & $4.7\cdot10^{-8}$\\
+$\sigma$,\ $\tau$ & --- & $1/36,\ 1/500$ & $1/30,\ 1/1000$ & $1/30,\ 1/1000$\\
+$\kappa$ & $8.77\cdot10^{-6}$ & $2.96\cdot10^{-11}$ & $1.22\cdot10^{-9}$ & $2.71\cdot10^{-10}$\\
+$w_0$ & $1/5$ & $1/6$ & $1/9466$ & $1/302$\\
+rejected control $G$ & $104/100$ & $26/25$ & $1013/1000$ & $203/200$\\
+\bottomrule
+\end{tabular}
+\caption{The four certificates.  ``Inequalities'' counts the polynomial inequalities (enclosure levels, $\hat C-\eta_1\ge0$ in the second form, $W\ge w_0$, and the growth step).  Each certificate also has exact side conditions: $\beta$ against the row sums of $D$ and of the strip, $\sigma$ against the fine-node sums, $\eta$ decreasing, $R$ triangular with non-zero diagonal.  In every case the checker also \emph{rejects} two controls: the growth step with the larger $G$ shown, and the last lower level with $\eta_J$ halved.}
+\label{tab:cert}
+\end{table}
+
+\section{Proof of Theorems \ref{thm:A} and \ref{thm:B}}
+
+Take the data of the family (Table~\ref{tab:fam}) and its certificate (Table~\ref{tab:cert}; the data are rational coefficient matrices, distributed with the paper).  All inequalities of the certificate hold (Section~\ref{sec:exact}), so Proposition~\ref{prop:grow} applies.  Let $n\ge J+1$ and $i=n-J\ge1$.  By Lemma~\ref{lem:local}, Proposition~\ref{prop:grow} and \eqref{eq:top},
+\[
+\|\nabla P_nv\|_{L^2(\Omega)}^2\ \ge\ \frac{\gamma-1}{4c_1^2\gamma^2N_0}\,|x_{n-J}|^2\ \ge\ \frac{\gamma-1}{4c_1^2\gamma^2N_0}\cdot\frac{w_0}{w_1}\cdot G^{\,n-J}\cdot\frac{|f_0|^2}{(\gamma A_0\rho)^2},
+\]
+with $A_0=(\gamma-1)/(2N_0\gamma^2)$.  This is $c\,G^n$ with $c>0$ independent of $n$.  \qed
+
+\section{The line: the threshold $\gamma_c$ is exact}\label{sec:line}
+
+Let an interval be divided into elements $I_1,\dots,I_n$ of lengths $h_1,\dots,h_n$, node $k$ lying between $I_k$ and $I_{k+1}$ (nodes $0$ and $n$ are the ends), with free ends.  Let $P$ be the $L^2$-projection onto continuous piecewise linears and $x$ its nodal values.  Put $\gamma_j=h_j/h_{j+1}$, and for $g>0$
+\[
+s(g)=g+1-\sqrt{g^2+g+1},\qquad \Lambda(g)=g\,s(g)^2 .
+\]
+$\Lambda$ is increasing and $\Lambda(\gamma_c)=1$ at $\gamma_c=1/(1+\sqrt3-\sqrt{3+2\sqrt3})\approx5.274510564406$, the number of \cite[Eq.~(2.18)]{DLT26}.
+
+\subsection{The ratio recursion}
+Where the load vanishes, row $j$ of the mass matrix reads $h_jx_{j-1}+2(h_j+h_{j+1})x_j+h_{j+1}x_{j+1}=0$.  With $s_j=-x_j/x_{j-1}$ this is
+\[
+\frac1{s_j}=2+\frac{2-s_{j+1}}{\gamma_j},\qquad\text{equivalently}\qquad \gamma_j=\frac{s_j(2-s_{j+1})}{1-2s_j}.
+\]
+At a free end $s=\tfrac12$, and the recursion run towards the load keeps $s_j\in(0,\tfrac12)$.  Let $e_j=(x_j-x_{j-1})^2/h_j$ be the energy in $I_j$.  Since $x_j-x_{j-1}=-x_{j-1}(1+s_j)$,
+\[
+\frac{e_{j+1}}{e_j}=s_j^2\gamma_j\,\frac{(1+s_{j+1})^2}{(1+s_j)^2}.
+\]
+Put $\chi(s)=s(2-s)/(1-2s)$ and $\psi(s)=s^2\chi(s)$.  Over a stretch $j\le i\le k-1$ where the load vanishes,
+\begin{equation}\label{eq:prod}
+\frac{h_j}{h_k}=\frac{2-s_k}{2-s_j}\prod_i\chi(s_i),\qquad
+\frac{e_k}{e_j}=\Bigl(\frac{1+s_k}{1+s_j}\Bigr)^2\frac{2-s_k}{2-s_j}\prod_i\psi(s_i).
+\end{equation}
+The end factors lie in $[3/4,4/3]$ and $[4/9,9/4]$.  On the geometric mesh of ratio $g$ the bounded solution is constant, $s_i=s(g)$, $\chi(s)=g$ and $\psi(s)=\Lambda(g)$.
+
+\begin{lemma}\label{lem:concave}
+With $w=\ln s$ and $X=\ln\chi(s)$ on $0<s<\tfrac12$, $X$ is strictly increasing and strictly convex in $w$; hence $\ln\psi=X+2w$ is strictly increasing and strictly concave as a function of $X$.
+\end{lemma}
+\begin{proof}
+$X=w+\ln(2-e^w)-\ln(1-2e^w)$, so $dX/dw=(2-2s)/(2-s)+2s/(1-2s)>0$ and $d^2X/dw^2=2s\bigl[(1-2s)^{-2}-(2-s)^{-2}\bigr]>0$.  The inverse of an increasing convex function is increasing and concave.
+\end{proof}
+
+\begin{theorem}\label{thm:line12}
+\emph{(a) Periodic ratios.}  If the ratios $\gamma_j$ are periodic with period $p$ and geometric mean $g$, then on the infinite periodic mesh the energy of the decaying solution grows per period by at most $\Lambda(g)^p$, with equality only if all ratios are equal.
+\emph{(b) Any ratios.}  Over a stretch $j<k$ where the load vanishes, with $m=k-j$,
+\[
+\frac{e_k}{e_j}\ \le\ 3\,\Lambda(\bar g)^m,\qquad \bar g=\Bigl(\frac43\,\frac{h_j}{h_k}\Bigr)^{1/m}.
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:concave} and Jensen's inequality, $\frac1m\sum\ln\psi(s_i)\le\ln\Lambda\bigl(e^{\bar X}\bigr)$ with $\bar X$ the mean of the $X_i=\ln\chi(s_i)$, because $\psi(s)=\Lambda(\chi(s))$ (on the geometric mesh of ratio $\chi(s)$ the constant solution is $s$).  Over a period of the infinite periodic mesh the $s_i$ are periodic, the end factors in \eqref{eq:prod} are $1$, and $\bar X=\ln g$; equality in Jensen's inequality forces equal $s_i$, hence equal ratios.  In general $\bar X=\frac1m\ln(h_j/h_k)-\frac1m\ln\frac{2-s_k}{2-s_j}\le\ln\bar g$, $\Lambda$ is increasing, and the end factors in \eqref{eq:prod} multiply to at most $\frac94\cdot\frac43=3$.
+\end{proof}
+
+\begin{theorem}\label{thm:line3}
+Suppose $h_j/h_k\le C_0g^{|j-k|}$ for all $j,k$, with $C_0\ge1$ and $g<\gamma_c$.  Then $\|(Pv)'\|_{L^2}\le C\|v'\|_{L^2}$ for all $v\in H^1$, with $C$ depending only on $C_0$ and $g$.
+\end{theorem}
+\begin{proof}
+Write $\rho=C_0g$; neighbouring elements differ by at most the factor $\rho$.  Let $d_k=h_k+h_{k+1}$ ($h_0=h_{n+1}=0$), let $h_k^{\max},h_k^{\min}$ be the larger and smaller length of the elements at node $k$, $\omega_k$ their union, and $b_j=\int v\varphi_j$, so $Mx=b$.
+
+(a) $|b_j|\le\|v\|_{\omega_j}\|\varphi_j\|=\|v\|_{\omega_j}(d_j/3)^{1/2}$.
+(b) The element mass matrix $\frac h6\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$ is at least $\frac h6 I$, so $M\ge\frac12\operatorname{diag}M$, $M^{-1}\le2(\operatorname{diag}M)^{-1}$ and $(M^{-1})_{jj}\le6/d_j$.
+(c) For $k>j$ the column $j$ of $M^{-1}$ satisfies the homogeneous rows $j+1,\dots,n$, so $(M^{-1})_{kj}=(M^{-1})_{jj}\prod_{i=j+1}^k(-s_i)$, with $s_n=\frac12$ and the $s_i$ of the recursion, which do not depend on $j$.  For $k<j$ the same holds with the mirrored mesh.
+(d) Fix $g'\in(g,\gamma_c)$, $q=\Lambda(g')<1$, and the least integer $m_0$ with $((4/3)C_0)^{1/m_0}g\le g'$.  For $j<k\le n-1$, $m=k-j$, telescoping $e_{i+1}/e_i$ and Theorem~\ref{thm:line12}(b) give
+\[
+\prod_{i=j+1}^ks_i^2\,\frac{h_{j+1}}{h_{k+1}}=\prod_{i=j+1}^ks_i^2\gamma_i=\frac{e_{k+1}}{e_{j+1}}\Bigl(\frac{1+s_{j+1}}{1+s_{k+1}}\Bigr)^2\le\frac94\cdot3\,\Lambda(\bar g)^m,
+\]
+with $\bar g\le((4/3)C_0)^{1/m}g$.  Hence the left side is at most $C_1q^{k-j}$, $C_1=\frac{27}4\max\bigl(1,\Lambda(\frac43C_0g)\bigr)^{m_0}q^{-m_0}$.  For $k=n$ the extra factor $s_n^2=\frac14$ gives the bound $(C_1/(4q))q^{n-j}$ with $h_n$ in place of $h_{n+1}$.
+(e) Put $a_k=|x_k|(h_k^{\min})^{-1/2}$ and $c_j=\|v\|_{\omega_j}/h_j^{\max}$.  On an element with end values $x,x'$, $\|Pv\|^2=h(x^2+xx'+x'^2)/3\le h(x^2+x'^2)/2$, so $\|h^{-1}Pv\|^2\le\sum_ka_k^2$; and $\sum_jc_j^2\le2\|h^{-1}v\|^2$.
+(f) By (a)--(c), $a_k\le\sum_jK_{kj}c_j$ with $K_{kj}\le2\sqrt3\,(h_j^{\max}/h_k^{\min})^{1/2}\prod s_i$, since $d_j\ge h_j^{\max}$.  With $h_j^{\max}\le\rho h_{j+1}$ and $h_k^{\min}\ge h_{k+1}/\rho$, (d) gives $K_{kj}\le C_2q^{|k-j|/2}$ for all $k,j$ (the cases $k=n$, $k=j$ and $k<j$ alike), $C_2=\rho\,(12C_1/q)^{1/2}$.
+(g) Rows and columns of $K$ have sums at most $C_3=C_2(1+\sqrt q)/(1-\sqrt q)$; by the Schur test $\|h^{-1}Pv\|\le\sqrt2\,C_3\|h^{-1}v\|$.
+Finally, with $I$ the nodal interpolant, $PIv=Iv$, $\|(Iv)'\|\le\|v'\|$, $\|w'\|_{I_k}^2\le12\|w\|_{I_k}^2/h_k^2$ for linear $w$, and $\|v-Iv\|_{I_k}\le(h_k/\pi)\|v'\|_{I_k}$:
+\[
+\|(Pv)'\|\le\sqrt{12}\,\|h^{-1}P(v-Iv)\|+\|v'\|\le\bigl(1+\sqrt{24}\,C_3/\pi\bigr)\|v'\|.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+For continuous piecewise linears on an interval, with the grading measured as in Theorem~\ref{thm:line3}, $\gamma_c\approx5.2745$ is the exact threshold: every grading $g<\gamma_c$ gives uniform $H^1$-stability, and the geometric meshes of ratio $g>\gamma_c$ do not \cite[Sec.~7]{BY14}, \cite[Eq.~(2.18)]{DLT26}.  Nothing is claimed at $g=\gamma_c$.
+\end{corollary}
+
+\begin{remark}
+The constant of the proof is far from the truth: for $C_0=1$, $g=4$ it gives $C^2$ of the order $10^7$, while the squared constant computed by the agent on meshes of up to $160$ elements is about $42$.  Single neighbour ratios far above $\gamma_c$ are harmless when the geometric mean is below it: alternating ratios $(2,12.005)$ (mean $4.90$) satisfy the hypothesis of Theorem~\ref{thm:line3} with $g=4.90$ and a suitable $C_0$.  In the agent's computations, alternating ratios $(2,b)$ have energy growing per period from $b\approx16.78$ (mean $5.79$) on.  The agent also extended Theorem~\ref{thm:line12} to degree $K$ elements, with thresholds $10.59$, $17.74$, $26.82$ for $K=2,3,4$; that extension and a degree-$K$ version of Theorem~\ref{thm:line3} are not part of this paper.
+\end{remark}
+
+\section{Verification record}\label{sec:verification}
+
+The results were found and proved by one Claude session working on its own (the ``agent''), and checked by a second Claude session that had no part in the proof (the ``monitor'').  This paper was written by a third session, which re-ran every check from the copies distributed with the paper.  No human has checked the mathematics.
+
+\begin{itemize}
+\item \emph{The polynomial inequalities.}  The agent's checkers verify all four certificates.  The monitor wrote its own program: its own construction of the layer blocks $D,E,T$ from the geometry of the mesh, its own embedding $\emb$, its own exact $LDL^*$ factorisation over the Gaussian rationals, its own sup-norm bounds (sums of Frobenius norms), and grids different from the agent's ($K$ from $60$ to $1070$).  It reads only the certificate data and rebuilds each inequality from the mathematical description above.  All inequalities hold and all controls are rejected in both programs.  Its blocks agree with the agent's entry by entry.
+\item \emph{The steps written by hand.}  The monitor read Lemmas~\ref{lem:v} and \ref{lem:local}, the elimination, the bottom strip, the top line, the monotonicity, the two forms of the enclosure and of the growth step, and the exact-check argument, and found them correct.  On assembled meshes it confirmed numerically: block tridiagonality, the recursion \eqref{eq:rec} against a direct solve (to $10^{-15}$), the row sums $7/9$, $9/5$, $17/10$ and $4/5$, $5/6$, three strip triangles at every node of line $n$, and that the layer-$0$ Gram matrix of the hats of lines $0$ and $1$ is non-singular.
+\item \emph{This paper.}  We re-ran, on 10 December 2026, the agent's four checks and the monitor's four exact re-checks from the distributed copies; with timings removed, the outputs are identical to the originals.  The monitor's floating-point mesh check also reproduces, with differences only in residuals of order $10^{-16}$.  We computed the smallest angles in Table~\ref{tab:fam} and Remark~\ref{rem:affine} and the neighbour ratios of Section~\ref{sec:meshes} with our own code from the definition; they agree with the agent's values.  For the first family's Lemma~\ref{lem:v} we note the condition $N_0\ge4$: for $N_0=2$ the two neighbours of a node on the periodic line $0$ coincide and the mesh is not a simplicial triangulation (the computation is unaffected).
+\item \emph{The line.}  The monitor read the proofs of Theorems~\ref{thm:line12} and~\ref{thm:line3} line by line, reproduced the constants of the proof of Theorem~\ref{thm:line3}, checked Theorem~\ref{thm:line12} on $3000$ random periodic patterns, and computed the stability constants of several meshes by a method different from the agent's.  We re-derived both proofs while writing Section~\ref{sec:line}; the presentation there is ours, the arguments are the agent's.
+\item \emph{Floating-point evidence (not used in the proofs).}  On assembled meshes of up to $457\,028$ unknowns and several loads, the weighted sum of squares grows by $1.0377$ (first family) and $1.0066$ (second family) per layer at every step covered by the theorems.
+\end{itemize}
+
+\section{Prior work and limits}\label{sec:prior}
+
+We read first-hand: the introduction and Section~2.4 of \cite{DLT26} (arXiv HTML version); Sections~1, 6 and 7 and the abstract of \cite{BY14} (the preprint version and the journal abstract); the abstract of \cite{DST21}.  We read \cite{CT87} through a text extraction of the publisher's PDF, in which the hypothesis of its Theorem~2 is partly garbled; we read it as $h_i/h_j\le C_0\alpha^{|i-j|}$ with $1<\alpha<(k+1)^{1/p'}$, which for $p=2$, $k=1$ is $\alpha<\sqrt2$, and the paper's one-dimensional counterexample has one interior node and lets the ratio tend to infinity.  We read Remark~4.5 and Section~5.1 of \cite{DST21}: $W^{1,2}$-stability holds if $\gamma_h<q_{\rm new}^{-1}$ with $q_{\rm new}=(\sqrt{2K+d}-\sqrt K)/(\sqrt{2K+d}+\sqrt K)$, which is $2-\sqrt3$ for $d=K=1$, i.e.\ $\gamma_h<2+\sqrt3\approx3.732$.  None of \cite{BY14,CT87,DST21,DLT26}, in the parts we read, states that $\gamma_c$ is sharp; \cite{DLT26} presents it as the threshold of the example only.  Web searches for planar counterexamples to $H^1$-stability of the $L^2$-projection found none.
+
+\cite{BY14} proves $H^1$-stability in two dimensions under the condition that each element $T$ has a level $k(T)$ with $\alpha2^{-k(T)}\le h(T)\le\beta2^{-k(T)}$ and that the levels of elements sharing a vertex differ by at most one; the constant depends on $\beta/\alpha$.  On our families a chain of neighbouring elements crossing $i$ layers changes the diameter by about $\gamma^i$ but the level by at most $i$, so $\beta/\alpha$ must grow like $(\gamma/2)^i$: the hypothesis does not hold uniformly in $n$, and there is no conflict.  \cite[Sec.~6]{BY14} also gives a variant for smoother grading, with a condition linking the largest diameter ratio $\mu$ of touching elements to a decay rate; we have not checked in detail whether that condition can hold for our families.  If it could, it would contradict Theorems~\ref{thm:A} and~\ref{thm:B}, so this is a consistency check we recommend to a reader.  The method of verification (positivity of a Hermitian trigonometric matrix polynomial at rational points with a derivative remainder) is standard verified numerics and is not claimed as new.
+
+Limits: the families are explicit and periodic; they are not produced by an adaptive algorithm.  The smallest angles are small ($0.83^\circ$ and $0.96^\circ$ at $\gamma=5$ as defined).  Ratios between $4$ and $5$ are not reachable by these self-similar meshes, so the smallest failing layer ratio, if it is meaningful at all, is open.
+
 \section*{Provenance}
 This work was carried out in the Tarab AI lab; the experiment was designed and
 operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computations
-are due to Claude.
+are due to Claude.  The results come from a self-directed Claude session (its notes 293--313 and 317 of 10~December~2026), were checked by a separate Claude session (its review reports of the same day), and were written up here by a third Claude session.  The paper's \texttt{README} maps every statement to its source note and line.
 
 \begin{thebibliography}{9}
+\bibitem{BY14} R.~E. Bank and H.~Yserentant, \emph{On the $H^1$-stability of the $L_2$-projection onto finite element spaces}, Numer. Math. \textbf{126} (2014), 361--381, doi:10.1007/s00211-013-0562-4.  Preprint: DFG-SPP~1324 Preprint~132 (2012).
+\bibitem{CT87} M.~Crouzeix and V.~Thom\'ee, \emph{The stability in $L_p$ and $W^1_p$ of the $L_2$-projection onto finite element function spaces}, Math. Comp. \textbf{48} (1987), no.~178, p.~521ff., doi:10.1090/S0025-5718-1987-0878688-2.
+\bibitem{DLT26} L.~Diening, V.~Lingert and T.~Tscherpel, \emph{Sobolev stability of the $L^2$-projection on hybrid meshes}, arXiv:2607.02362 (2026).
+\bibitem{DST21} L.~Diening, J.~Storn and T.~Tscherpel, \emph{On the Sobolev and $L^p$-stability of the $L^2$-projection}, arXiv:2008.01801, doi:10.1137/20M1358013.
 \end{thebibliography}
 
 \end{document}

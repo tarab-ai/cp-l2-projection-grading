@@ -1,0 +1,16 @@
+pattern (2, 10), offset -1, layer ratio 6 ; beta = 4/5 is at least the row sums: True ; sigma = 1/36 is at most the floor of T: True ; eta decreasing: True ; R triangular with nonzero diagonal: True ; levels J = 5 ; G = 103/100, tau = 1/500
+Chat - eta_1 positive: holds for every theta. Size 2, degree 2, second-derivative bound 9.259e-02, K = 50, 102 points with two exact tests each ; 0 s
+lower level 1 (eta = 23/1000): holds for every theta. Size 2, degree 3, second-derivative bound 3.885e-03, K = 50, 102 points with two exact tests each ; 0 s
+upper level 1 (eta-bar = 13/1000): holds for every theta. Size 2, degree 3, second-derivative bound 1.784e-03, K = 50, 102 points with two exact tests each ; 0 s
+lower level 2 (eta = 49/50000): holds for every theta. Size 2, degree 4, second-derivative bound 1.537e-04, K = 50, 102 points with two exact tests each ; 0 s
+upper level 2 (eta-bar = 11/20000): holds for every theta. Size 2, degree 3, second-derivative bound 8.686e-05, K = 50, 102 points with two exact tests each ; 0 s
+lower level 3 (eta = 21/500000): holds for every theta. Size 2, degree 4, second-derivative bound 6.548e-06, K = 50, 102 points with two exact tests each ; 0 s
+upper level 3 (eta-bar = 3/125000): holds for every theta. Size 2, degree 3, second-derivative bound 3.675e-06, K = 50, 102 points with two exact tests each ; 0 s
+lower level 4 (eta = 9/5000000): holds for every theta. Size 2, degree 4, second-derivative bound 2.807e-07, K = 50, 102 points with two exact tests each ; 0 s
+upper level 4 (eta-bar = 11/10000000): holds for every theta. Size 2, degree 3, second-derivative bound 1.604e-07, K = 50, 102 points with two exact tests each ; 0 s
+lower level 5 (eta = 77/1000000000): holds for every theta. Size 2, degree 4, second-derivative bound 1.214e-08, K = 50, 102 points with two exact tests each ; 0 s
+upper level 5 (eta-bar = 47/1000000000): holds for every theta. Size 2, degree 3, second-derivative bound 7.404e-09, K = 50, 102 points with two exact tests each ; 0 s
+weight at least 1/6: holds for every theta. Size 2, degree 1, second-derivative bound 3.132e-01, K = 50, 102 points with two exact tests each ; 0 s
+final step, growth 103/100 (omega = 1.240e-07, eps = 5.704e-09, kappa = 2.961e-11): holds for every theta. Size 2, degree 3, second-derivative bound 1.170e-03, K = 50, 102 points with two exact tests each ; 0 s
+ALL INEQUALITIES HOLD: True ; weight between 1/6 and 1.4045 ; total 0 s
+controls: final step with G = 26/25 passes: False ; last lower level with half its eta passes: False ; 0 s

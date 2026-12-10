@@ -1,0 +1,14 @@
+own blocks: p=2 gb=6 ; D,T hermitian True True ; E^H == coarse-fine block True ; degrees D [-1, 0, 1] E [0, 1] T [-1, 0, 1] ; 0 s
+beta 4/5 ; row sum bound of D 7/9 ; bottom strip 4/5 (agent formula, geometry not re-derived) ; 0 s
+lower 1: HOLDS (n=14, deg=1, kappa=0.000e+00, L2=0.2099, K=60, 122 points) ; 1 s
+upper 1: HOLDS (n=2, deg=2, kappa=0.000e+00, L2=0.0018, K=60, 122 points) ; 1 s
+lower 2: HOLDS (n=14, deg=1, kappa=0.000e+00, L2=0.2103, K=230, 462 points) ; 6 s
+upper 2: HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0001, K=60, 122 points) ; 6 s
+lower 3: HOLDS (n=14, deg=1, kappa=0.000e+00, L2=0.2103, K=1070, 2142 points) ; 32 s
+upper 3: HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 33 s
+W >= 1/5: HOLDS (n=2, deg=1, kappa=0.000e+00, L2=0.3132, K=60, 122 points) ; 33 s
+det W coeffs {-1: '-55212896/2118321175', 0: '138824986/423664235', 1: '-55212896/2118321175'} ; sup|det W| <= 0.379806 ; sup||U|| <= 12.5985 ; omega 33/500000 ; kappa 8.7725e-06 ; 33 s
+final G=103/100: HOLDS (n=14, deg=5, kappa=8.772e-06, L2=0.5259, K=315, 632 points) ; 45 s
+ALL: True ; 45 s
+control final 1.04: FAILS at t=0 mirror=False sg=1 K=315 ; 45 s
+control G=104/100 passes: False ; 45 s

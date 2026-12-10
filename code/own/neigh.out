@@ -1,0 +1,5 @@
+A: gamma 6, N0 4, n = 2: 484 triangles, total area 1.000000000000 ; vertex-sharing triangles: largest diameter ratio 6.1769 (= 1.0295 gamma), largest sqrt-area ratio 14.6969 (gamma^1.5 = 14.6969)
+B: gamma 5, N0 13, n = 2: 1118 triangles, total area 1.000000000000 ; vertex-sharing triangles: largest diameter ratio 5.7629 (= 1.1526 gamma), largest sqrt-area ratio 11.1803 (gamma^1.5 = 11.1803)
+B1: gamma 5, N0 12, n = 2: 1032 triangles, total area 1.000000000000 ; vertex-sharing triangles: largest diameter ratio 5.5890 (= 1.1178 gamma), largest sqrt-area ratio 11.1803 (gamma^1.5 = 11.1803)
+uniform 5: gamma 5, N0 4, n = 2: 344 triangles, total area 1.000000000000 ; vertex-sharing triangles: largest diameter ratio 5.2283 (= 1.0457 gamma), largest sqrt-area ratio 11.1803 (gamma^1.5 = 11.1803)
+uniform 6: gamma 6, N0 4, n = 2: 484 triangles, total area 1.000000000000 ; vertex-sharing triangles: largest diameter ratio 6.2564 (= 1.0427 gamma), largest sqrt-area ratio 14.6969 (gamma^1.5 = 14.6969)

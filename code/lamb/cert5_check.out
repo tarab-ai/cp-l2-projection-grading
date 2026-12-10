@@ -1,0 +1,24 @@
+pattern (1, 1, 1, 5, 2, 1, 39, 1, 11, 1, 0, 1, 1), offset 8, layer ratio 5 ; beta = 9/5 is at least the row sums: True ; sigma = 1/30 is at most the floor of T: True ; eta decreasing: True ; R triangular with nonzero diagonal: True ; levels J = 9 ; G = 1003/1000, tau = 1/1000
+Chat - eta_1 positive: holds for every theta. Size 13, degree 1, second-derivative bound 9.907e-02, K = 50, 102 points with two exact tests each ; 0 s
+lower level 1 (eta = 11/100): holds for every theta. Size 13, degree 1, second-derivative bound 6.749e-03, K = 50, 102 points with two exact tests each ; 0 s
+upper level 1 (eta-bar = 4/25): holds for every theta. Size 13, degree 1, second-derivative bound 9.442e-03, K = 50, 102 points with two exact tests each ; 0 s
+lower level 2 (eta = 1/50): holds for every theta. Size 13, degree 1, second-derivative bound 1.046e-03, K = 50, 102 points with two exact tests each ; 0 s
+upper level 2 (eta-bar = 27/1000): holds for every theta. Size 13, degree 1, second-derivative bound 1.466e-03, K = 50, 102 points with two exact tests each ; 0 s
+lower level 3 (eta = 7/2000): holds for every theta. Size 13, degree 1, second-derivative bound 1.878e-04, K = 50, 102 points with two exact tests each ; 0 s
+upper level 3 (eta-bar = 23/5000): holds for every theta. Size 13, degree 1, second-derivative bound 2.519e-04, K = 50, 102 points with two exact tests each ; 0 s
+lower level 4 (eta = 3/5000): holds for every theta. Size 13, degree 1, second-derivative bound 3.279e-05, K = 50, 102 points with two exact tests each ; 0 s
+upper level 4 (eta-bar = 79/100000): holds for every theta. Size 13, degree 1, second-derivative bound 4.305e-05, K = 50, 102 points with two exact tests each ; 0 s
+lower level 5 (eta = 11/100000): holds for every theta. Size 13, degree 1, second-derivative bound 5.619e-06, K = 50, 102 points with two exact tests each ; 0 s
+upper level 5 (eta-bar = 7/50000): holds for every theta. Size 13, degree 1, second-derivative bound 7.397e-06, K = 50, 102 points with two exact tests each ; 0 s
+lower level 6 (eta = 19/1000000): holds for every theta. Size 13, degree 1, second-derivative bound 1.030e-06, K = 50, 102 points with two exact tests each ; 0 s
+upper level 6 (eta-bar = 3/125000): holds for every theta. Size 13, degree 1, second-derivative bound 1.311e-06, K = 50, 102 points with two exact tests each ; 0 s
+lower level 7 (eta = 33/10000000): holds for every theta. Size 13, degree 1, second-derivative bound 1.779e-07, K = 50, 102 points with two exact tests each ; 0 s
+upper level 7 (eta-bar = 21/5000000): holds for every theta. Size 13, degree 1, second-derivative bound 2.247e-07, K = 50, 102 points with two exact tests each ; 0 s
+lower level 8 (eta = 57/100000000): holds for every theta. Size 13, degree 1, second-derivative bound 3.090e-08, K = 50, 102 points with two exact tests each ; 0 s
+upper level 8 (eta-bar = 9/12500000): holds for every theta. Size 13, degree 1, second-derivative bound 3.933e-08, K = 50, 102 points with two exact tests each ; 0 s
+lower level 9 (eta = 49/500000000): holds for every theta. Size 13, degree 1, second-derivative bound 5.338e-09, K = 50, 102 points with two exact tests each ; 0 s
+upper level 9 (eta-bar = 13/100000000): holds for every theta. Size 13, degree 1, second-derivative bound 6.744e-09, K = 50, 102 points with two exact tests each ; 0 s
+weight at least 1/9466: holds for every theta. Size 13, degree 1, second-derivative bound 6.830e-02, K = 102, 206 points with two exact tests each ; 0 s
+final step, growth 1003/1000 (omega = 2.280e-07, eps = 3.360e-08, kappa = 1.220e-09): holds for every theta. Size 13, degree 1, second-derivative bound 2.989e-05, K = 50, 102 points with two exact tests each ; 0 s
+ALL INEQUALITIES HOLD: True ; weight between 1/9466 and 1.2003 ; total 34 s
+controls: final step with G = 1013/1000 passes: False ; last lower level with half its eta passes: False ; 38 s

@@ -1,0 +1,11 @@
+pattern (2, 10), offset -1, layer ratio 6 ; beta = 4/5 against the row sums 7/9 (fan layer) and 4/5 (bottom strip): True ; Chat, W Hermitian: True True ; levels J = 3 ; G = 103/100
+lower level 1 (eta = 23/1000): holds for every theta. Size 14, degree 1, kappa = 0, second-derivative bound 0.209928, K = 50, 102 points with two exact tests each ; 0 s
+upper level 1 (eta-bar = 13/1000): holds for every theta. Size 2, degree 2, kappa = 0, second-derivative bound 0.001784, K = 50, 102 points with two exact tests each ; 0 s
+lower level 2 (eta = 49/50000): holds for every theta. Size 14, degree 1, kappa = 0, second-derivative bound 0.210284, K = 184, 370 points with two exact tests each ; 1 s
+upper level 2 (eta-bar = 11/20000): holds for every theta. Size 2, degree 3, kappa = 0, second-derivative bound 0.000087, K = 50, 102 points with two exact tests each ; 1 s
+lower level 3 (eta = 21/500000): holds for every theta. Size 14, degree 1, kappa = 0, second-derivative bound 0.210284, K = 856, 1714 points with two exact tests each ; 7 s
+upper level 3 (eta-bar = 3/125000): holds for every theta. Size 2, degree 3, kappa = 0, second-derivative bound 0.000004, K = 50, 102 points with two exact tests each ; 7 s
+weight at least 1/5: holds for every theta. Size 2, degree 1, kappa = 0, second-derivative bound 0.313229, K = 50, 102 points with two exact tests each ; 7 s
+final step, growth 103/100 (omega = 33/500000, kappa = 8.772e-06): holds for every theta. Size 14, degree 5, kappa = 1411819026512323/160937500000000000000, second-derivative bound 0.525922, K = 252, 506 points with two exact tests each ; 14 s
+ALL INEQUALITIES HOLD: True ; weight between 1/5 and 1.4045 ; total 14 s
+controls: final step with G = 104/100 passes: False ; last lower level with half its eta passes: False ; 14 s

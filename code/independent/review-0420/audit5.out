@@ -1,0 +1,29 @@
+code/lamb/cert5.json: own blocks p=13 gamma=5 ; Hermitian D,T True True ; E^H == coarse-fine True ; 0 s
+side: beta 9/5 >= D row sums 9/5: True ; >= strip 5/6: True ; sigma 1/30 <= floor(T) 1/30: True ; eta decreasing True ; R triangular nonsingular True ; tau ok True ; Chat, W Hermitian True True ; 0 s
+Chat - eta1 >= 0: HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0991, K=60, 122 points) ; 3 s
+lower 1 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0067, K=60, 122 points) ; 7 s
+upper 1 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0094, K=60, 122 points) ; 11 s
+lower 2 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0010, K=60, 122 points) ; 20 s
+upper 2 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0015, K=60, 122 points) ; 26 s
+lower 3 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0002, K=60, 122 points) ; 34 s
+upper 3 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0003, K=60, 122 points) ; 40 s
+lower 4 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 48 s
+upper 4 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 54 s
+lower 5 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 62 s
+upper 5 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 67 s
+lower 6 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 75 s
+upper 6 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 81 s
+lower 7 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 88 s
+upper 7 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 93 s
+lower 8 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 101 s
+upper 8 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 106 s
+lower 9 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 114 s
+upper 9 (deg 1): HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 119 s
+W >= w0: HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0683, K=255, 512 points) ; 129 s
+final: omega 2.280e-07 ; my eps 3.3603e-08 ; my kappa 1.2198e-09 ; degree 1 ; 129 s
+final G=1003/1000: HOLDS (n=13, deg=1, kappa=0.000e+00, L2=0.0000, K=80, 162 points) ; 143 s
+ALL (code/lamb/cert5.json): True ; 143 s
+control final: FAILS at t=0 mirror=False sg=1 K=80 ; 143 s
+control: final with G=1013/1000 passes: False ; 143 s
+control lower: FAILS at t=0 mirror=False sg=1 K=60 ; 143 s
+control: last lower with half eta passes: False ; 143 s

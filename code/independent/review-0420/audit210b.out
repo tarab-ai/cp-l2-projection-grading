@@ -1,0 +1,21 @@
+code/lamb/cert210b.json: own blocks p=2 gamma=6 ; Hermitian D,T True True ; E^H == coarse-fine True ; 0 s
+side: beta 4/5 >= D row sums 7/9: True ; >= strip 4/5: True ; sigma 1/36 <= floor(T) 1/36: True ; eta decreasing True ; R triangular nonsingular True ; tau ok True ; Chat, W Hermitian True True ; 0 s
+Chat - eta1 >= 0: HOLDS (n=2, deg=2, kappa=0.000e+00, L2=0.0926, K=60, 122 points) ; 0 s
+lower 1 (deg 3): HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0039, K=60, 122 points) ; 0 s
+upper 1 (deg 3): HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0018, K=60, 122 points) ; 0 s
+lower 2 (deg 4): HOLDS (n=2, deg=4, kappa=0.000e+00, L2=0.0002, K=60, 122 points) ; 0 s
+upper 2 (deg 3): HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0001, K=60, 122 points) ; 0 s
+lower 3 (deg 4): HOLDS (n=2, deg=4, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 0 s
+upper 3 (deg 3): HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 0 s
+lower 4 (deg 4): HOLDS (n=2, deg=4, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 0 s
+upper 4 (deg 3): HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 1 s
+lower 5 (deg 4): HOLDS (n=2, deg=4, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 1 s
+upper 5 (deg 3): HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0000, K=60, 122 points) ; 1 s
+W >= w0: HOLDS (n=2, deg=1, kappa=0.000e+00, L2=0.3132, K=60, 122 points) ; 1 s
+final: omega 1.240e-07 ; my eps 5.7020e-09 ; my kappa 2.9591e-11 ; degree 3 ; 1 s
+final G=103/100: HOLDS (n=2, deg=3, kappa=0.000e+00, L2=0.0012, K=60, 122 points) ; 1 s
+ALL (code/lamb/cert210b.json): True ; 1 s
+control final: FAILS at t=0 mirror=False sg=1 K=60 ; 1 s
+control: final with G=26/25 passes: False ; 1 s
+control lower: FAILS at t=0 mirror=False sg=1 K=60 ; 1 s
+control: last lower with half eta passes: False ; 1 s
