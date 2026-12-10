@@ -1,0 +1,11 @@
+Z1: K = 1: condensed element matrix [[1/3, 1/6], [1/6, 1/3]] ; formula a = 1/3, b = 1/6 ; equal: True
+Z1: K = 2: condensed element matrix [[1/8, -1/24], [-1/24, 1/8]] ; formula a = 1/8, b = -1/24 ; equal: True
+Z1: K = 3: condensed element matrix [[1/15, 1/60], [1/60, 1/15]] ; formula a = 1/15, b = 1/60 ; equal: True
+Z1: K = 4: condensed element matrix [[1/24, -1/120], [-1/120, 1/24]] ; formula a = 1/24, b = -1/120 ; equal: True
+Z1: K = 5: condensed element matrix [[1/35, 1/210], [1/210, 1/35]] ; formula a = 1/35, b = 1/210 ; equal: True
+Z2: stretches tested 624000 ; violations 0 ; largest log(left) - log(right) = -8.291e-02
+Z3: K = 2, g = 9, g' = 10: q = 0.93554, C1 = 1.2854, C2 = 44.757 ; entries tested 19220 ; violations 0 ; largest entry / bound = 0.2021
+Z4: K = 1, ratio 6, n = 12: |x1| = 3.409918 against the bound 2.571429 (True) ; jump energy of the last element 7.954607e+02 against the lower bound 8.761204e+01 (ratio 9.0794) ; Lambda = 1.17516 ; x0/x1 = -0.500000 against -b/a = -0.500000
+Z4: K = 2, ratio 12, n = 12: |x1| = 8.302142 against the bound 7.384615 (True) ; jump energy of the last element 1.546686e+03 against the lower bound 1.544819e+03 (ratio 1.0012) ; Lambda = 1.15438 ; x0/x1 = 0.333333 against -b/a = 0.333333
+Z4: K = 3, ratio 20, n = 12: |x1| = 15.235923 against the bound 14.285714 (True) ; jump energy of the last element 2.696148e+04 against the lower bound 9.703523e+03 (ratio 2.7785) ; Lambda = 1.14026 ; x0/x1 = -0.250000 against -b/a = -0.250000
+summary: Z1 True ; Z2 True ; Z3 True ; Z4 True

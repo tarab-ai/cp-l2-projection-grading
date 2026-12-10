@@ -4,7 +4,7 @@ Files: `paper.tex`, `paper.pdf`. Code: `../code/`.
 
 ## Sources
 
-Notes are in the thinking-space folder (`~/devel/claude-thinking-space`, files `NNN-*.md`), cited as note:line as they stood on 10 December 2026 (~05:40 UTC). Reviews are the monitor session's reports in `reports/`.
+Notes are in the thinking-space folder (`~/devel/claude-thinking-space`, files `NNN-*.md`), cited as note:line as they stood on 10 December 2026 (~05:40 UTC; note 318 and the Section 8 rewrite of Draft 2, ~06:40 UTC). Reviews are the monitor session's reports in `reports/`.
 
 | paper | source |
 |---|---|
@@ -25,11 +25,18 @@ Notes are in the thinking-space folder (`~/devel/claude-thinking-space`, files `
 | Remark 7 (uniform fans: unstable γ ≥ 7, stable γ = 2…6) | 286:30; 300:77–78; reports/monitor-2026-12-10-0000.md §3, monitor-2026-12-10-0055.md (owner action a) |
 | Remark 7 (ratio 4 best rate .7746, search size) | 303:464 (held after round 13); 312:58 |
 | Remark 8 (neighbour ratios 1.03γ, 1.15γ, 1.12γ; γ^{3/2}) | 317:44–56 (agent); recomputed by `code/own/neigh.py` |
-| Sec. 8, ratio recursion, eq. (5), Lemma 13, Theorem 14 | 313:9–10 (statements), 313:14–20 (proof) |
-| Theorem 15 (stability for g < γ_c) | 313:58 (statement), 313:60 (sketch), 313:141–171 (steps (a)–(g), (iv), constants) |
-| Corollary 16 (exact threshold) | 313:120–124 (What I hold, item 2); 313:240–246; reports/monitor-2026-12-10-0515.md §1 |
-| Remark after Cor. 16 (constants, (2, 12.005), (2, b) from 16.78, degree K) | 313:171; 313:36–50 (results U3); 313:177–200 |
-| Verification record (Sec. 9) | reports/monitor-2026-12-10-0330.md §2; monitor-2026-12-10-0420.md §1–2; monitor-2026-12-10-0515.md §1; this repository's re-runs |
+| Sec. 8 setting, s_K, Λ_K, closed form of γ_c(K) | 318:7–9 |
+| Element form (eq. (5)), vertex functions and bubbles | 318:23–29 |
+| Recursion (6), χ, ψ; Lemma 13 | 318:31–42 |
+| Theorem 14 (a), (b) | 318:13–15 (statements), 318:44–46 (proofs) |
+| Theorem 15 (stability for g < γ_c(K)), steps (a)–(h) | 318:17, 318:50–63 (K = 1 version: 313:58–60, 313:141–171) |
+| Theorem 16 (instability above γ_c(K)), explicit lower bound | 318:19, 318:67–71 |
+| Corollary 17 | 318:21; reports/monitor-2026-12-10-0515.md §1, monitor-2026-12-10-0615.md §1 |
+| Remark 18 (notion of grading) | 318:130 (equivalence argument, checked by us) |
+| Table 3 | DST21 Table 1 and Sec. 5.1 (read first-hand via the arXiv PDF); 318:119–129 |
+| Remark 19 (at the threshold; not claimed) | 318:134–154 (Theorem 5, read by us in outline only), 318:169–170 (line_thr.out); reports/monitor-2026-12-10-0615.md §1 |
+| Remark 20 (constants, (2, 12.005), (1, b), (2, b)) | 318:65, 318:77; 313:171; 313:36–50 |
+| Verification record (Sec. 9) | reports/monitor-2026-12-10-0330.md §2; monitor-2026-12-10-0420.md §1–2; monitor-2026-12-10-0515.md §1; monitor-2026-12-10-0615.md §1–2; this repository's re-runs |
 | γ_c closed form, Eq. (2.18), "In higher dimensions analogous counterexamples are unknown" | arXiv 2607.02362, Sec. 1 and Sec. 2.4, read first-hand (arXiv HTML) on 10 December 2026 |
 
 ## Additions not in the notes
@@ -45,14 +52,16 @@ Notes are in the thinking-space folder (`~/devel/claude-thinking-space`, files `
 - All 10 checks in `code/` re-run on 10 December 2026 from this repository's copies: exact outputs identical to the originals with timings removed; `steps012.out` agrees up to residuals of order 1e-16.
 - Own code (`code/own/`): smallest angles as defined 2.7263°, 0.8336°, 0.9629° (strip 14.04°, 4.40°, 4.76°); affine images 6.379°, 1.433°, 1.637°; vertex-neighbour diameter ratios 1.0295γ, 1.1526γ, 1.1178γ, square-root-of-area ratio γ^{3/2}. All agree with 317 and 312:96–98.
 - Proofs of Sec. 4–8 re-derived by hand while writing (in particular the identities of Sec. 5, the Cauchy–Schwarz step, the perturbation bounds κ, and every step of Theorems 14 and 15).
-- Not checked by us: the floating-point searches (303), the uniform-fan theorems (293–302), the degree-K extension (313:177–200).
+- Draft 2 (Sec. 8 for every degree K): every proof re-derived by hand (element form via reproducing kernels, recursion, convexity lemma, telescoping with end factors c²/(c²−1), steps (a)–(h) of Theorem 15 including κ = (K+1)√((K+2)/K) and the k = n case, Theorem 16). Own code `code/own/line_k.py`: element form for K ≤ 6 exactly (minimum-norm interpolant via the Hilbert matrix), γ_c(K) by closed form and bisection, ι₁² = 12, ι₂² = 60, column formula (c) and Theorem 14(b) on 400 random meshes, Theorem 16 chain for K ≤ 4. Re-ran `code/lamb/line_318.py` (identical), `line_thr.py` (identical except timings), the monitor's `h1k_indep.py` on its 8 small cases (identical; the graded cases need 300 digits).
+- Remark 19 (Theorem 5 of note 318, at γ_c) is read in outline only; not claimed.
+- Not checked by us: the floating-point searches (303), the uniform-fan theorems (293–302).
 
 ## Prior-work search
 
 Read first-hand on 10 December 2026:
 - Diening, Lingert, Tscherpel, arXiv 2607.02362: Sec. 1 ("In dimension d=1 it is known that Sobolev stability cannot hold without conditions on the mesh grading [CT87; BY14]"; "In higher dimensions analogous counterexamples are unknown, but all available stability results are based on certain grading assumptions") and Sec. 2.4, Eq. (2.18) ("A finer analysis allows to quantify the grading threshold of this example as γ ≥ 1/(1+√3−√(3+2√3)) ≈ 5.274510564406"). No sharpness claim.
 - Bank, Yserentant, Numer. Math. 126 (2014) 361–381: journal abstract; author preprint (DFG-SPP 1324 Preprint 132) Sec. 1 (levels, eq. (1.2), "the level of two neighboring elements differs at most by one"), Sec. 6 (µ, (6.4), (6.5)), Sec. 7 ((7.8) λ₁²/ρ < 1, (7.9)). No numerical threshold printed, no sharpness claim.
-- Diening, Storn, Tscherpel, arXiv 2008.01801: abstract, Remark 4.5 (q_new), Sec. 5.1 ("W1,2-stability, if γ_h < q_new^{-1}"); d = K = 1 gives 2 + √3 ≈ 3.732.
-- Crouzeix, Thomée, Math. Comp. 48 (1987), text extraction of the AMS PDF: Theorem 2 hypothesis partly garbled; read as h_i/h_j ≤ C₀α^{|i−j|}, 1 < α < (k+1)^{1/p'}; counterexample on p. 527 with one interior node. No sharp threshold.
+- Diening, Storn, Tscherpel, arXiv 2008.01801: abstract, Remark 3.3 ("orthogonally decompose the space"; "For H¹-stability Bank and Yserentant need q < 1/2 with q as in (2.6) subject to a grading γ_h = 2"), Table 1 (d = 1, K = 1–4: q_pBY = .2679, .1716, .1270, .1010; q_new = .2679, .2251, .2087, .2000), Remark 4.5, Sec. 5.1 ("W1,2-stability, if γ_h < q_new^{-1}"); d = K = 1 gives 2 + √3 ≈ 3.732. Table 1 and Remark 3.3 read from the arXiv PDF on 10 December 2026 ~06:35 UTC.
+- Crouzeix, Thomée, Math. Comp. 48 (1987): NOT READ. AMS blocks automated access (the monitor's fetches got 403). We saw only a machine text extraction of the publisher's PDF, with the hypothesis of Theorem 2 garbled; our guess from it (h_i/h_j ≤ C₀α^{|i−j|}, 1 < α < (k+1)^{1/p'}; counterexample p. 527 with one interior node) is unverified. The paper says exactly this (Sec. 10).
 - Web searches ("L2-projection not H1-stable counterexample graded mesh two dimensions shape-regular"; "'not H1-stable' two-dimensional mesh counterexample"): no planar counterexample found.
 - Not read: Carstensen 2002; Bramble–Pasciak–Steinbach 2002; DST Definitions 4.1/4.9 beyond the summary.

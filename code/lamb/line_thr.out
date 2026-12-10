@@ -1,0 +1,10 @@
+W1: K = 1, gamma_c = 5.274511, n = 200: least |xi_k| - (c_R k - c_L r/(1-r)) = 3.4526 ; least |difference| - (alpha k - c4) = 10.3212 ; holds: True ; slope |xi_k|/k at k = n-1: 2.7289 against c_R = 1.6813 ; difference slope 3.9085 against alpha = 0.8406 ; jump energy / n^3 = 26.6787 against the bound's gamma alpha^2/3 = 1.2424
+W1: K = 2, gamma_c = 10.590232, n = 200: least |xi_k| - (c_R k - c_L r/(1-r)) = 4.1776 ; least |difference| - (alpha k - c4) = 5.2791 ; holds: True ; slope |xi_k|/k at k = n-1: 7.4513 against c_R = 5.4823 ; difference slope 5.1444 against alpha = 3.6549 ; jump energy / n^3 = 92.5312 against the bound's gamma alpha^2/3 = 47.1553
+W1: K = 3, gamma_c = 17.741594, n = 200: least |xi_k| - (c_R k - c_L r/(1-r)) = 5.0941 ; least |difference| - (alpha k - c4) = 19.9813 ; holds: True ; slope |xi_k|/k at k = n-1: 14.2971 against c_R = 11.3597 ; difference slope 17.7062 against alpha = 8.5198 ; jump energy / n^3 = 1842.9350 against the bound's gamma alpha^2/3 = 429.2681
+K = 1 at gamma_c = 5.274511, elements (100, 200, 400, 800): squared H1 constants 6139.461, 24674.939, 98936.998, 396225.533 ; ratios of successive values 4.0191, 4.0096, 4.0048 ; C^2/n^2 = 0.61395, 0.61687, 0.61836, 0.61910 ; 1 s
+K = 2 at gamma_c = 10.590232, elements (100, 200, 400, 800): squared H1 constants 14949.466, 60088.473, 240939.260, 964931.922 ; ratios of successive values 4.0194, 4.0097, 4.0049 ; C^2/n^2 = 1.49495, 1.50221, 1.50587, 1.50771 ; 3 s
+for comparison, K = 1 at gamma_c +0.05: 7.4382e+04, 1.1895e+06, 1.5170e+08 ; last ratio 127.5286
+for comparison, K = 1 at gamma_c -0.05: 1.0387e+04, 2.1265e+04, 3.2096e+04 ; last ratio 1.5093
+for comparison, K = 2 at gamma_c +0.10: 1.6214e+05, 2.2115e+06, 1.8818e+08 ; last ratio 85.0933
+for comparison, K = 2 at gamma_c -0.10: 2.7117e+04, 5.7847e+04, 9.0868e+04 ; last ratio 1.5708
+summary: W1 True ; W2 True ; W3 True

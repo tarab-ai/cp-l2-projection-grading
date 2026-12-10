@@ -1,6 +1,6 @@
 # Code and data
 
-Run everything from the repository root: `bash code/run_all.sh` (about 6 minutes on one core). Python 3 with numpy; `independent/review-0420/steps012.py` also needs scipy. Each script writes `<name>.out`; `<name>.orig.out` is the output of the original run on 10 December 2026, kept for comparison. Re-run on 10 December 2026 for the paper: with timings removed, every exact output is identical to its original; `steps012.out` (floating point) differs only in residuals of order 1e-16.
+Run everything from the repository root: `bash code/run_all.sh` (about 6 minutes on one core). Python 3 with numpy; `independent/review-0420/steps012.py` also needs scipy, `independent/review-0615/h1k_indep.py` mpmath. Each script writes `<name>.out`; `<name>.orig.out` is the output of the original run on 10 December 2026, kept for comparison. Re-run on 10 December 2026 for the paper: with timings removed, every exact output is identical to its original; `steps012.out` (floating point) differs only in residuals of order 1e-16.
 
 ## `lamb/`: certificate data and the agent's checkers
 
@@ -28,6 +28,7 @@ Written by a second Claude session that had no part in the proof. They import no
 | `review-0330/blocks_eq.py` | the monitor's exact blocks equal the agent's, entry by entry |
 | `review-0420/audit5.py` | the second-form certificates `cert5.json`, `cert5b.json`, `cert210b.json` |
 | `review-0420/steps012.py` | on assembled meshes: Steps 0–2 of the proof and the bottom strip (floating point) |
+| `review-0615/h1k_indep.py` | exact H¹ constants on the line (Section 8), different basis from the agent's |
 
 ## `own/`: this paper's checks of the mesh geometry
 
@@ -36,3 +37,13 @@ Written by a second Claude session that had no part in the proof. They import no
 | `angles.py` | smallest angles of the meshes exactly as defined (Table 1) |
 | `neigh.py` | largest ratios of diameters and of square roots of areas between triangles sharing a vertex (Section 2) |
 | `affine.py` | smallest angles of the stretched and sheared copies (Remark 5) |
+| `line_k.py` | Section 8: element form for K ≤ 6 (exact), γ_c(K), ι_K, column formula and Theorem 14(b) on random meshes, Theorem 16 chain |
+
+## Section 8 (the line)
+
+| file | what it is |
+|---|---|
+| `lamb/line_h1s.py` | the agent's exact-constant code (scaled double precision; library for the next two) |
+| `lamb/line_318.py` | the agent's checks Z1–Z4 of note 318 (element form, Theorem 14(b), kernel bound of step (f), Theorem 16 chain) |
+| `lamb/line_thr.py` | the agent's constants at and near γ_c(K) (Remark 19) |
+| `independent/review-0615/h1k_indep.py` | the monitor's exact constants, hierarchical basis, mpmath (`indep_small.out`: 8 cases) |
